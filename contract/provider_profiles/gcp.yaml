@@ -1,0 +1,19 @@
+name: gcp
+cloud.provider: gcp
+gcp.project_id: sentinel-synthetic
+component_types:
+  orchestration:
+    gcp.resource.type: cloud_composer_environment
+    gcp.composer.environment: sentinel-composer
+  compute:
+    gcp.resource.type: dataproc_cluster
+    gcp.dataproc.cluster_name: sentinel-spark
+  storage:
+    gcp.resource.type: gcs_bucket
+    gcp.storage.bucket: sentinel-data
+  messaging:
+    gcp.resource.type: pubsub_topic
+    gcp.pubsub.topic: sentinel-ingest
+  kubernetes:
+    gcp.resource.type: k8s_container
+    gcp.kubernetes.cluster_name: sentinel-gke

@@ -1,0 +1,130 @@
+<mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1300" math="0" shadow="0" adaptiveColors="auto">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <mxCell id="container" value="OTel Data Generator (Docker container)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontStyle=1;fontSize=14;arcSize=4;" vertex="1" parent="1">
+      <mxGeometry x="40" y="40" width="760" height="850" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="cli" value="CLI (flags + env)&#10;builds RunConfig (mode, delivery, provider, scenario, seed)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="120" y="90" width="280" height="56" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="loader" value="ConfigLoader&#10;(validates with pydantic)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="120" y="186" width="280" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="contractGroup" value="contract/ (YAML)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="450" y="150" width="310" height="170" as="geometry"/>
+    </mxCell>
+    <mxCell id="cTopology" value="topology/default.yaml" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eafaf1;strokeColor=#82b366;" vertex="1" parent="1">
+      <mxGeometry x="465" y="182" width="280" height="28" as="geometry"/>
+    </mxCell>
+    <mxCell id="cScenarios" value="scenarios/*.yaml" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eafaf1;strokeColor=#82b366;" vertex="1" parent="1">
+      <mxGeometry x="465" y="216" width="280" height="28" as="geometry"/>
+    </mxCell>
+    <mxCell id="cProvider" value="provider_profiles/gcp.yaml" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eafaf1;strokeColor=#82b366;" vertex="1" parent="1">
+      <mxGeometry x="465" y="250" width="280" height="28" as="geometry"/>
+    </mxCell>
+    <mxCell id="cSchema" value="clickhouse_schema.yaml (editable mapping)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eafaf1;strokeColor=#82b366;" vertex="1" parent="1">
+      <mxGeometry x="465" y="284" width="280" height="28" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="topology" value="Topology (graph)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="120" y="296" width="280" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="clock" value="RunModeClock&#10;(backfill | stream)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="450" y="392" width="220" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="engine" value="ScenarioEngine&#10;(clock + anomaly injectors)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="120" y="392" width="280" height="56" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="factory" value="SignalFactory&#10;OTel-shaped build + attrs&#10;stamps resource attrs: provider profile + sentinel.*" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="120" y="498" width="280" height="70" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="signals" value="Canonical signals&#10;LogSignal &#183; MetricSignal &#183; SpanSignal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="120" y="618" width="280" height="62" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="exporter" value="Exporter (ABC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="120" y="720" width="280" height="48" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="otlpExp" value="OTLPExporter&#10;(default)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+      <mxGeometry x="80" y="810" width="180" height="56" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="chExp" value="ClickHouseExporter&#10;(--delivery=direct)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+      <mxGeometry x="290" y="810" width="220" height="56" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="reporter" value="RunReporter&#10;per-signal counts / status / exit code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="560" y="710" width="200" height="70" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="collector" value="OTel Collector" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+      <mxGeometry x="80" y="960" width="180" height="56" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="clickhouse" value="ClickHouse (ClickStack)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="300" y="1060" width="240" height="60" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="hyperdx" value="HyperDX UI + Sentinel agents" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+      <mxGeometry x="300" y="1170" width="280" height="56" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e_cli_loader" value="builds RunConfig" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="cli" target="loader">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_loader_contract" value="reads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;dashed=1;" edge="1" parent="1" source="loader" target="contractGroup">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_loader_topology" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="loader" target="topology">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_topology_engine" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="topology" target="engine">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_clock_engine" value="ticks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;dashed=1;" edge="1" parent="1" source="clock" target="engine">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_engine_factory" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="engine" target="factory">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_factory_signals" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="factory" target="signals">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_signals_exporter" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="signals" target="exporter">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_exp_otlp" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="exporter" target="otlpExp">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_exp_ch" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="exporter" target="chExp">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_exp_reporter" value="records" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;dashed=1;" edge="1" parent="1" source="exporter" target="reporter">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e_otlp_collector" value="OTLP/gRPC or HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#9673a6;" edge="1" parent="1" source="otlpExp" target="collector">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_ch_clickhouse" value="clickhouse-connect" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#9673a6;" edge="1" parent="1" source="chExp" target="clickhouse">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_collector_clickhouse" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#9673a6;" edge="1" parent="1" source="collector" target="clickhouse">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_clickhouse_hyperdx" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#9673a6;" edge="1" parent="1" source="clickhouse" target="hyperdx">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+  </root>
+</mxGraphModel>
