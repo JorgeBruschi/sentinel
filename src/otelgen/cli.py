@@ -77,12 +77,17 @@ def run(
     seed: int = typer.Option(0, "--seed", help="RNG seed for reproducibility"),
     contract_dir: Path = typer.Option(Path("/app/contract"), "--contract-dir", help="Root of YAML contract"),
     otlp_endpoint: str = typer.Option(
-        "http://localhost:4318",
+        "http://localhost:4317",
         "--otlp-endpoint",
         envvar="OTELGEN_OTLP_ENDPOINT",
-        help="OTLP collector endpoint",
+        help="OTLP collector endpoint (canonical: gRPC on :4317)",
     ),
-    otlp_protocol: str = typer.Option("http/protobuf", "--otlp-protocol", help="OTLP protocol: grpc or http/protobuf"),
+    otlp_protocol: str = typer.Option("grpc", "--otlp-protocol", help="OTLP protocol: grpc or http/protobuf"),
+    otlp_insecure: bool | None = typer.Option(
+        None,
+        "--otlp-insecure/--otlp-secure",
+        help="Plaintext gRPC (no TLS). Default: auto — insecure for http:// endpoints.",
+    ),
     otlp_api_key: str = typer.Option(
         "",
         "--otlp-api-key",
@@ -100,6 +105,9 @@ def run(
     ch_password: str = typer.Option("", "--ch-password", envvar="CH_PASSWORD", help="ClickHouse password"),
     ch_database: str = typer.Option("default", "--ch-database", envvar="CH_DATABASE", help="ClickHouse database"),
     init_schema: bool = typer.Option(False, "--init-schema", help="Print CREATE TABLE DDL and exit"),
+    dry_run: bool = typer.Option(
+        False, "--dry-run", help="Validate config and estimate signal counts without exporting; then exit 0"
+    ),
     log_level: str = typer.Option("INFO", "--log-level", help="Logging level: DEBUG, INFO, WARNING, ERROR"),
 ) -> None:
     """Generate synthetic OTel telemetry and deliver it to the configured target."""
@@ -141,6 +149,7 @@ def run(
         contract_dir=contract_dir,
         otlp_endpoint=otlp_endpoint,
         otlp_protocol=otlp_protocol,
+        otlp_insecure=otlp_insecure,
         otlp_headers=otlp_headers,
         ch_host=ch_host,
         ch_port=ch_port,
@@ -148,6 +157,7 @@ def run(
         ch_password=ch_password,
         ch_database=ch_database,
         init_schema=init_schema,
+        dry_run=dry_run,
     )
 
     from otelgen.contract.loader import ContractError, load_contract
@@ -167,13 +177,7 @@ def run(
             raise typer.Exit(1)
         raise typer.Exit(0)
 
-    # Preflight connectivity
-    if cfg.delivery == "otlp":
-        _preflight_otlp(cfg.otlp_endpoint, cfg.otlp_protocol)
-    elif cfg.delivery == "direct":
-        _preflight_clickhouse(cfg.clickhouse)
-
-    from otelgen.exporters.base import build_exporter
+    from otelgen.model import LogSignal, MetricSignal, SpanSignal
     from otelgen.reporting import RunReporter
     from otelgen.runmode import backfill_ticks, stream_ticks
     from otelgen.scenarios.engine import ScenarioEngine
@@ -192,20 +196,16 @@ def run(
     )
 
     topology = Topology(bundle.topology)
-    engine = ScenarioEngine(topology=topology, scenario=bundle.scenario, factory=factory, rng=rng)
-
-    try:
-        exporter = build_exporter(cfg, schema=bundle.schema)
-    except Exception as exc:
-        typer.echo(f"ERROR: Failed to build exporter — {exc}", err=True)
-        raise typer.Exit(1)
-
-    reporter = RunReporter()
-    reporter.start()
-    log.info("Run started", extra={"run_id": run_id, "mode": cfg.mode, "scenario": cfg.scenario})
+    engine = ScenarioEngine(
+        topology=topology,
+        scenario=bundle.scenario,
+        factory=factory,
+        rng=rng,
+        step_seconds=cfg.step_seconds,
+        rate=cfg.rate,
+    )
 
     now = datetime.now(timezone.utc)
-
     if cfg.mode == "backfill":
         window_td_obj = timedelta(seconds=cfg.window_seconds)
         step_td_obj = timedelta(seconds=cfg.step_seconds)
@@ -218,6 +218,49 @@ def run(
         until_dt = now + timedelta(seconds=cfg.duration_seconds)
         window_start_unix_nano = int(now.timestamp() * 1e9)
         ticks = stream_ticks(step=step_td_obj, until=until_dt)
+
+    # Dry run: validate + estimate signal counts without building an exporter or exporting.
+    if cfg.dry_run:
+        counts = {"logs": 0, "traces": 0, "metrics": 0}
+        for signal in engine.run(ticks, window_start_unix_nano):
+            if isinstance(signal, SpanSignal):
+                counts["traces"] += 1
+            elif isinstance(signal, LogSignal):
+                counts["logs"] += 1
+            elif isinstance(signal, MetricSignal):
+                counts["metrics"] += 1
+        total = sum(counts.values())
+        typer.echo(
+            "DRY RUN — no data exported.\n"
+            f"  scenario: {cfg.scenario}  mode: {cfg.mode}  provider: {cfg.provider}\n"
+            f"  logs:    {counts['logs']}\n"
+            f"  traces:  {counts['traces']}\n"
+            f"  metrics: {counts['metrics']}\n"
+            f"  total:   {total}"
+        )
+        raise typer.Exit(0)
+
+    # Preflight connectivity
+    if cfg.delivery == "otlp":
+        _preflight_otlp(cfg.otlp_endpoint, cfg.otlp_protocol)
+    elif cfg.delivery == "direct":
+        log.warning(
+            "Delivery 'direct' (generator -> ClickHouse) is NON-CANONICAL, for dev/testing only. "
+            "Canonical path is OTLP -> OTel Collector (meeting D6); the ClickHouse table schema is owned by Pod 3."
+        )
+        _preflight_clickhouse(cfg.clickhouse)
+
+    from otelgen.exporters.base import build_exporter
+
+    try:
+        exporter = build_exporter(cfg, schema=bundle.schema)
+    except Exception as exc:
+        typer.echo(f"ERROR: Failed to build exporter — {exc}", err=True)
+        raise typer.Exit(1)
+
+    reporter = RunReporter()
+    reporter.start()
+    log.info("Run started", extra={"run_id": run_id, "mode": cfg.mode, "scenario": cfg.scenario})
 
     delivery_label = cfg.delivery
 

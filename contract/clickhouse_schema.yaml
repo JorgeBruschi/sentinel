@@ -1,5 +1,7 @@
-# contract/clickhouse_schema.yaml — invented v1 schema; edit freely, no code change required.
+# contract/clickhouse_schema.yaml — DEV-ONLY schema for the non-canonical direct→ClickHouse path.
+# The real ClickStack table schema is owned by Pod 3; this file exists for local testing only.
 # canonical_field: ClickHouseColumnName
+version: "1.0.0"
 batch_size: 5000
 tables:
   logs:

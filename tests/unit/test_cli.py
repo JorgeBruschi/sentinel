@@ -140,3 +140,92 @@ class TestOtlpHeaders:
     def test_malformed_header_exits_2(self):
         result, _ = self._run_capturing_cfg(["--otlp-header", "noequals"])
         assert result.exit_code == 2
+
+
+# ---------------------------------------------------------------------------
+# --dry-run (AT-012)
+# ---------------------------------------------------------------------------
+
+
+class TestDryRun:
+    def test_dry_run_exits_0_without_exporter(self):
+        called = {"build": False}
+
+        def fake_build_exporter(cfg, schema=None):
+            called["build"] = True
+            return MagicMock()
+
+        with (
+            patch("otelgen.cli._preflight_otlp") as preflight,
+            patch("otelgen.exporters.base.build_exporter", side_effect=fake_build_exporter),
+        ):
+            result = runner.invoke(
+                app,
+                ["--dry-run", "--contract-dir", CONTRACT_DIR, "--window", "10m", "--step", "5m", "--seed", "1"],
+            )
+        assert result.exit_code == 0, result.output
+        assert "DRY RUN" in result.output
+        assert called["build"] is False
+        preflight.assert_not_called()
+
+    def test_dry_run_reports_signal_counts(self):
+        result = runner.invoke(
+            app,
+            ["--dry-run", "--contract-dir", CONTRACT_DIR, "--window", "10m", "--step", "5m", "--seed", "1"],
+        )
+        assert result.exit_code == 0, result.output
+        assert "logs:" in result.output
+        assert "traces:" in result.output
+        assert "metrics:" in result.output
+
+
+# ---------------------------------------------------------------------------
+# Direct delivery is non-canonical (AT-011)
+# ---------------------------------------------------------------------------
+
+
+class TestDirectDeliveryWarning:
+    def test_direct_delivery_logs_warning(self, caplog):
+        import logging
+
+        def fake_build_exporter(cfg, schema=None):
+            return MagicMock()
+
+        with (
+            patch("otelgen.cli._preflight_clickhouse"),
+            patch("otelgen.exporters.base.build_exporter", side_effect=fake_build_exporter),
+            caplog.at_level(logging.WARNING, logger="otelgen.cli"),
+        ):
+            result = runner.invoke(
+                app,
+                ["--delivery", "direct", "--contract-dir", CONTRACT_DIR,
+                 "--window", "5m", "--step", "5m", "--seed", "1"],
+            )
+        assert result.exit_code == 0, result.output
+        assert any("NON-CANONICAL" in r.message for r in caplog.records)
+
+
+# ---------------------------------------------------------------------------
+# gRPC default transport (AT-001)
+# ---------------------------------------------------------------------------
+
+
+class TestGrpcDefault:
+    def test_default_protocol_is_grpc_4317(self):
+        captured = {}
+
+        def fake_build_exporter(cfg, schema=None):
+            captured["cfg"] = cfg
+            return MagicMock()
+
+        with (
+            patch("otelgen.cli._preflight_otlp"),
+            patch("otelgen.exporters.base.build_exporter", side_effect=fake_build_exporter),
+        ):
+            result = runner.invoke(
+                app,
+                ["--contract-dir", CONTRACT_DIR, "--window", "5m", "--step", "5m", "--seed", "1"],
+            )
+        assert result.exit_code == 0, result.output
+        assert captured["cfg"].otlp_protocol == "grpc"
+        assert captured["cfg"].otlp_endpoint == "http://localhost:4317"

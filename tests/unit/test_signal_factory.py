@@ -73,18 +73,25 @@ class TestNormalEmission:
         state = EmissionState(error_ratio=0.0, latency_mult=1.0, silenced=False)
         return factory.build_for_component(component, T_UNIX_NANO, state)
 
-    def test_returns_four_signals(self, signals: list):
-        assert len(signals) == 4
+    def test_has_exactly_one_span(self, signals: list):
+        spans = [s for s in signals if isinstance(s, SpanSignal)]
+        assert len(spans) == 1
 
-    def test_includes_span(self, signals: list):
-        assert any(isinstance(s, SpanSignal) for s in signals)
+    def test_has_exactly_one_log(self, signals: list):
+        logs = [s for s in signals if isinstance(s, LogSignal)]
+        assert len(logs) == 1
 
-    def test_includes_log(self, signals: list):
-        assert any(isinstance(s, LogSignal) for s in signals)
-
-    def test_includes_metrics(self, signals: list):
+    def test_includes_generic_and_catalog_metrics(self, signals: list):
+        # 2 generic operation metrics + the GCP catalog metrics for this component type.
         metrics = [s for s in signals if isinstance(s, MetricSignal)]
-        assert len(metrics) == 2
+        assert len(metrics) >= 2
+        names = {m.name for m in metrics}
+        assert "operation.latency_ms" in names
+
+    def test_includes_real_gcp_metric_descriptor(self, signals: list):
+        """AT-004: at least one metric uses a real Cloud Monitoring descriptor name."""
+        metric_names = {s.name for s in signals if isinstance(s, MetricSignal)}
+        assert any(n.startswith("composer.googleapis.com/") for n in metric_names)
 
     def test_span_and_log_share_trace_id(self, signals: list):
         span = next(s for s in signals if isinstance(s, SpanSignal))
@@ -151,13 +158,21 @@ class TestProviderProfileAttrs:
         for sig in signals:
             assert sig.resource_attributes.get("cloud.provider") == "gcp"
 
-    def test_gcp_project_id_present(self, rng: random.Random, provider_profile: ProviderProfile):
+    def test_cloud_account_id_present(self, rng: random.Random, provider_profile: ProviderProfile):
         factory = _make_factory(rng, provider_profile)
         component = _make_component(type_="orchestration")
         state = EmissionState(error_ratio=0.0, latency_mult=1.0, silenced=False)
         signals = factory.build_for_component(component, T_UNIX_NANO, state)
         for sig in signals:
-            assert "gcp.project_id" in sig.resource_attributes
+            assert "cloud.account.id" in sig.resource_attributes
+
+    def test_cloud_platform_present(self, rng: random.Random, provider_profile: ProviderProfile):
+        factory = _make_factory(rng, provider_profile)
+        component = _make_component(type_="orchestration")
+        state = EmissionState(error_ratio=0.0, latency_mult=1.0, silenced=False)
+        signals = factory.build_for_component(component, T_UNIX_NANO, state)
+        for sig in signals:
+            assert sig.resource_attributes.get("cloud.platform") == "gcp_cloud_composer"
 
 
 # ---------------------------------------------------------------------------

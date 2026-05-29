@@ -20,20 +20,29 @@ class OTLPExporter(Exporter):
 
     def __init__(
         self,
-        endpoint: str,
-        protocol: str = "http/protobuf",
+        endpoint: str = "http://localhost:4317",
+        protocol: str = "grpc",
         headers: dict[str, str] | None = None,
+        insecure: bool | None = None,
     ) -> None:
         self._endpoint = endpoint.rstrip("/")
         self._protocol = protocol
         # Headers (e.g. {"authorization": "<ingestion-key>"}) sent with every OTLP
         # request. None when empty so the SDK falls back to its own env defaults.
         self._headers = dict(headers) if headers else None
+        # insecure=None → auto: plaintext for http:// (and scheme-less) endpoints,
+        # TLS for https://. gRPC-only; the HTTP exporter derives TLS from the URL.
+        self._insecure = insecure
 
         # Build per-type exporters lazily grouped by resource
         self._span_exporter = self._make_span_exporter()
         self._log_exporter = self._make_log_exporter()
         self._metric_exporter = self._make_metric_exporter()
+
+    def _resolve_insecure(self) -> bool:
+        if self._insecure is not None:
+            return self._insecure
+        return not self._endpoint.startswith("https://")
 
     # ------------------------------------------------------------------
     # Exporter factories
@@ -44,7 +53,9 @@ class OTLPExporter(Exporter):
             from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import (
                 OTLPSpanExporter,
             )
-            return OTLPSpanExporter(endpoint=self._endpoint, headers=self._headers)
+            return OTLPSpanExporter(
+                endpoint=self._endpoint, headers=self._headers, insecure=self._resolve_insecure()
+            )
         from opentelemetry.exporter.otlp.proto.http.trace_exporter import (
             OTLPSpanExporter,
         )
@@ -55,7 +66,9 @@ class OTLPExporter(Exporter):
             from opentelemetry.exporter.otlp.proto.grpc._log_exporter import (
                 OTLPLogExporter,
             )
-            return OTLPLogExporter(endpoint=self._endpoint, headers=self._headers)
+            return OTLPLogExporter(
+                endpoint=self._endpoint, headers=self._headers, insecure=self._resolve_insecure()
+            )
         from opentelemetry.exporter.otlp.proto.http._log_exporter import (
             OTLPLogExporter,
         )
@@ -66,7 +79,9 @@ class OTLPExporter(Exporter):
             from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import (
                 OTLPMetricExporter,
             )
-            return OTLPMetricExporter(endpoint=self._endpoint, headers=self._headers)
+            return OTLPMetricExporter(
+                endpoint=self._endpoint, headers=self._headers, insecure=self._resolve_insecure()
+            )
         from opentelemetry.exporter.otlp.proto.http.metric_exporter import (
             OTLPMetricExporter,
         )

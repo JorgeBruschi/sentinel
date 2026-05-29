@@ -1,0 +1,51 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="iHecFBxxkTC5OH6Z4fYX" name="Página-1">
+    <mxGraphModel dx="1065" dy="585" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=16;" value="Sentinel — Finalized Phase 1 Data Flow (Weekly Sync, May 26 2026)" vertex="1">
+          <mxGeometry height="30" width="730" x="60" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="phase1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;align=center;spacingTop=8;dashed=0;" value="Phase 1 — INGESTION (this week&#39;s focus)" vertex="1">
+          <mxGeometry height="730" width="730" x="60" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="gen" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=10;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;Data Generator (OtelGen)&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Emits logs + metrics + traces&lt;br&gt;• Cloud-parameterized: --gcp (first), later --aws / --azure&lt;br&gt;• Configurable anomaly injection (YAML / thresholds)&lt;br&gt;• exporters module: OTLP→Collector (canonical)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;direct→ClickHouse (rejected)" vertex="1">
+          <mxGeometry height="150" width="430" x="140" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="collector" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=10;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;OTel Collector&lt;/b&gt;&amp;nbsp;&amp;nbsp;—&amp;nbsp;Docker container&lt;br&gt;&lt;br&gt;• receivers → processors → exporters&lt;br&gt;• protocol conversion (HTTP → OTLP), near real-time&lt;br&gt;• native ClickStack exporter (no custom ingestor needed)" vertex="1">
+          <mxGeometry height="120" width="430" x="140" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="clickstack" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="&lt;b&gt;ClickStack (ClickHouse)&lt;/b&gt;  — RAW table first&lt;br&gt;&lt;br&gt;• real-time ingestion; SQL-queryable&lt;br&gt;• per-cloud data model (Pod 3)" vertex="1">
+          <mxGeometry height="100" width="430" x="140" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="kafka" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#666666;fontSize=11;fontStyle=2;align=center;verticalAlign=middle;" value="Kafka deferred&#xa;future fan-out: Delta / S3 / multi-consumer" vertex="1">
+          <mxGeometry height="50" width="340" x="390" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="phase2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="&lt;b&gt;Phase 2 — ANALYSIS&lt;/b&gt;&lt;br&gt;Crew AI fleet reads ClickStack → detect / diagnose" vertex="1">
+          <mxGeometry height="70" width="430" x="140" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="swap" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;FUTURE SWAP:&lt;/b&gt; kill the generator → Collector connects directly to the cloud&lt;br&gt;(e.g., Azure Service Principal → Azure Monitor / App Insights) over OTLP :4317.&lt;br&gt;Contracts make this a drop-in replacement." vertex="1">
+          <mxGeometry height="80" width="730" x="60" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="gen" style="endArrow=block;html=1;rounded=0;fontSize=11;fontStyle=1;strokeWidth=2;strokeColor=#6c8ebf;" target="collector" value="OTLP gRPC :4317 (canonical)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="collector" style="endArrow=block;html=1;rounded=0;fontSize=11;fontStyle=1;strokeWidth=2;strokeColor=#82b366;" target="clickstack" value="export to RAW">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="gen" style="endArrow=block;html=1;rounded=1;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;fontStyle=2;strokeColor=#b85450;fontColor=#b85450;" target="clickstack" value="direct → ClickHouse&#xa;(rejected for main flow)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="195" />
+              <mxPoint x="640" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="clickstack" style="endArrow=block;html=1;rounded=0;fontSize=11;fontStyle=2;strokeWidth=2;strokeColor=#9673a6;" target="phase2" value="(later)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

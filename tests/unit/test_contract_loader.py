@@ -204,3 +204,46 @@ class TestContractErrors:
 
         with pytest.raises(ContractError, match="Expected a YAML mapping"):
             load_contract(bad_dir, scenario_name="baseline")
+
+    def test_missing_version_raises_contract_error(self, tmp_path: Path, contract_dir: Path):
+        """AT-006: a contract file with no `version` field fails validation."""
+        import shutil
+
+        bad_dir = tmp_path / "contract"
+        shutil.copytree(contract_dir, bad_dir)
+
+        # Strip the version line from the topology file.
+        topo = bad_dir / "topology" / "default.yaml"
+        lines = [ln for ln in topo.read_text().splitlines() if not ln.startswith("version:")]
+        topo.write_text("\n".join(lines) + "\n")
+
+        with pytest.raises(ContractError, match="version"):
+            load_contract(bad_dir, scenario_name="baseline")
+
+    def test_invalid_semver_version_raises_contract_error(self, tmp_path: Path, contract_dir: Path):
+        import shutil
+
+        bad_dir = tmp_path / "contract"
+        shutil.copytree(contract_dir, bad_dir)
+
+        topo = bad_dir / "topology" / "default.yaml"
+        text = topo.read_text().replace('version: "1.0.0"', 'version: "v1"')
+        topo.write_text(text)
+
+        with pytest.raises(ContractError, match="semver"):
+            load_contract(bad_dir, scenario_name="baseline")
+
+
+class TestVersionField:
+    def test_loaded_contracts_carry_version(self, contract_dir: Path):
+        bundle = load_contract(contract_dir, scenario_name="baseline")
+        assert bundle.topology.version == "1.0.0"
+        assert bundle.scenario.version == "1.0.0"
+        assert bundle.provider_profile.version == "1.0.0"
+        assert bundle.schema.version == "1.0.0"
+
+    def test_black_friday_scenario_loads(self, contract_dir: Path):
+        bundle = load_contract(contract_dir, scenario_name="black_friday")
+        phase_types = {p.type for p in bundle.scenario.phases}
+        assert "traffic_surge" in phase_types
+        assert "pod_autoscale" in phase_types

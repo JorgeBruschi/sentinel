@@ -40,13 +40,15 @@ class RunConfig(BaseModel):
     seed: int = 0
 
     contract_dir: Path = Path("/app/contract")
-    otlp_endpoint: str = "http://localhost:4318"
-    otlp_protocol: str = "http/protobuf"  # "grpc" | "http/protobuf"
+    otlp_endpoint: str = "http://localhost:4317"
+    otlp_protocol: str = "grpc"  # "grpc" | "http/protobuf" — gRPC :4317 is canonical (meeting D4)
+    otlp_insecure: bool | None = None  # None = auto (insecure for http:// endpoints)
     otlp_headers: dict[str, str] = Field(default_factory=dict)  # e.g. {"authorization": "<key>"}
 
     clickhouse: ClickHouseConnConfig = Field(default_factory=ClickHouseConnConfig)
 
     init_schema: bool = False
+    dry_run: bool = False
 
     @model_validator(mode="after")
     def _validate_delivery_mode(self) -> RunConfig:

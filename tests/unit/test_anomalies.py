@@ -6,7 +6,9 @@ from otelgen.contract.models import PhaseSpec
 from otelgen.scenarios.anomalies import (
     FailureSpikeInjector,
     LatencyDegradationInjector,
+    PodAutoscaleInjector,
     StalledJobInjector,
+    TrafficSurgeInjector,
     injectors_for_phases,
 )
 from otelgen.scenarios.base import EmissionState
@@ -200,6 +202,81 @@ class TestStalledJobInjector:
         state = _default_state()
         injector.apply(state)
         assert state.latency_mult == pytest.approx(1.0)
+
+
+# ---------------------------------------------------------------------------
+# TrafficSurgeInjector
+# ---------------------------------------------------------------------------
+
+
+class TestTrafficSurgeInjector:
+    @pytest.fixture()
+    def injector(self) -> TrafficSurgeInjector:
+        phase = _make_phase("traffic_surge", start_offset="6h", duration="1h", magnitude=5.0)
+        inj = TrafficSurgeInjector(phase)
+        inj.bind_window(WINDOW_START)
+        return inj
+
+    def test_applies_inside_window(self, injector: TrafficSurgeInjector):
+        t = WINDOW_START + 6 * ONE_HOUR_NS + 10 * 60 * 1_000_000_000
+        assert injector.applies_at(t) is True
+
+    def test_apply_multiplies_volume(self, injector: TrafficSurgeInjector):
+        state = _default_state()
+        injector.apply(state)
+        assert state.volume_mult == pytest.approx(5.0)
+
+    def test_apply_stacks_volume(self, injector: TrafficSurgeInjector):
+        state = EmissionState(error_ratio=0.0, latency_mult=1.0, silenced=False, volume_mult=2.0)
+        injector.apply(state)
+        assert state.volume_mult == pytest.approx(10.0)
+
+    def test_does_not_apply_after_window(self, injector: TrafficSurgeInjector):
+        t = WINDOW_START + 8 * ONE_HOUR_NS
+        assert injector.applies_at(t) is False
+
+
+# ---------------------------------------------------------------------------
+# PodAutoscaleInjector
+# ---------------------------------------------------------------------------
+
+
+class TestPodAutoscaleInjector:
+    def _make_injector(self) -> PodAutoscaleInjector:
+        phase = PhaseSpec(
+            type="pod_autoscale",
+            target="kubernetes.api_gateway",
+            start_offset="6h",
+            duration="1h",
+            magnitude=1.0,
+            params={"baseline_replicas": 30, "peak_replicas": 200},
+        )
+        inj = PodAutoscaleInjector(phase)
+        inj.bind_window(WINDOW_START)
+        return inj
+
+    def test_replicas_at_start_equal_baseline(self):
+        inj = self._make_injector()
+        state = _default_state()
+        t_start = WINDOW_START + 6 * ONE_HOUR_NS
+        assert inj.applies_at(t_start)
+        inj.apply(state)
+        assert state.autoscale_replicas == pytest.approx(30.0, abs=0.5)
+
+    def test_replicas_ramp_toward_peak(self):
+        inj = self._make_injector()
+        state = _default_state()
+        # ~halfway through the 1h window
+        t_mid = WINDOW_START + 6 * ONE_HOUR_NS + 30 * 60 * 1_000_000_000
+        assert inj.applies_at(t_mid)
+        inj.apply(state)
+        # halfway between 30 and 200 ≈ 115
+        assert 100.0 < state.autoscale_replicas < 130.0
+
+    def test_does_not_apply_outside_window(self):
+        inj = self._make_injector()
+        t_before = WINDOW_START + 5 * ONE_HOUR_NS
+        assert inj.applies_at(t_before) is False
 
 
 # ---------------------------------------------------------------------------

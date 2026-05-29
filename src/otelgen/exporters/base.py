@@ -47,6 +47,7 @@ def build_exporter(cfg: RunConfig, schema=None) -> Exporter:
             endpoint=cfg.otlp_endpoint,
             protocol=cfg.otlp_protocol,
             headers=cfg.otlp_headers or None,
+            insecure=cfg.otlp_insecure,
         )
     if cfg.delivery == "direct":
         from otelgen.exporters.clickhouse import ClickHouseExporter  # noqa: PLC0415

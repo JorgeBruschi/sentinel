@@ -29,6 +29,30 @@ def parse_duration(value: str) -> timedelta:
 
 
 # ---------------------------------------------------------------------------
+# Versioned contract base — every top-level contract file carries a semver
+# ---------------------------------------------------------------------------
+
+_SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
+
+
+class VersionedContract(BaseModel):
+    """Base for every top-level contract document. Enforces a semver `version`.
+
+    Loading a contract file without a `version` field is a validation error
+    (AT-006): the Pod 1 → Pod 2 handoff is explicitly versioned (meeting D8).
+    """
+
+    version: str = Field(description="Contract semantic version, e.g. '1.0.0'")
+
+    @field_validator("version")
+    @classmethod
+    def _semver(cls, v: str) -> str:
+        if not _SEMVER_RE.match(v):
+            raise ValueError(f"version must be semver 'X.Y.Z', got {v!r}")
+        return v
+
+
+# ---------------------------------------------------------------------------
 # Topology models
 # ---------------------------------------------------------------------------
 
@@ -43,7 +67,7 @@ class ComponentSpec(BaseModel):
     error_ratio: float = Field(ge=0.0, le=1.0, description="Baseline error rate [0,1]")
 
 
-class TopologyConfig(BaseModel):
+class TopologyConfig(VersionedContract):
     components: list[ComponentSpec]
 
     @model_validator(mode="after")
@@ -66,38 +90,61 @@ class TopologyConfig(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# Provider profile models
+# Provider profile models — GCP-faithful resource attributes + metric catalog
 # ---------------------------------------------------------------------------
 
 
+class MetricDescriptor(BaseModel):
+    """A real cloud-provider metric descriptor emitted for a component type."""
+
+    name: str = Field(description="Provider metric descriptor, e.g. a Cloud Monitoring metric type")
+    instrument: str = Field(description="OTel instrument kind: 'gauge' or 'sum'")
+    unit: str = Field(default="", description="UCUM unit string, e.g. 's', 'By', '{request}'")
+
+    @field_validator("instrument")
+    @classmethod
+    def _known_instrument(cls, v: str) -> str:
+        if v not in {"gauge", "sum"}:
+            raise ValueError(f"instrument must be 'gauge' or 'sum', got {v!r}")
+        return v
+
+
 class ComponentTypeProfile(BaseModel):
-    """Resource attributes emitted for a specific component type."""
+    """Resource attributes and metric descriptors for a single component type."""
 
-    model_config = {"extra": "allow"}
-
-    gcp_resource_type: str = Field(alias="gcp.resource.type", default="generic_node")
-
-    def extra_attrs(self) -> dict[str, str]:
-        return {k: str(v) for k, v in self.model_extra.items()}  # type: ignore[union-attr]
+    resource_attrs: dict[str, str] = Field(default_factory=dict)
+    metrics: list[MetricDescriptor] = Field(default_factory=list)
 
 
-class ProviderProfile(BaseModel):
+class ProviderProfile(VersionedContract):
+    """Provider emulation profile: global + per-component-type resource attributes
+    (OTel/GCP resource-detector conventions) and a per-type metric descriptor catalog.
+    """
+
     name: str
-    cloud_provider: str = Field(alias="cloud.provider")
-    gcp_project_id: str = Field(alias="gcp.project_id")
-    component_types: dict[str, dict[str, Any]] = Field(
+    resource_attrs: dict[str, str] = Field(
         default_factory=dict,
-        description="Per-component-type resource attribute overrides",
+        description="Resource attributes applied to every signal (e.g. cloud.provider)",
+    )
+    component_types: dict[str, ComponentTypeProfile] = Field(
+        default_factory=dict,
+        description="Per-component-type resource attribute + metric overrides",
     )
 
+    @property
+    def cloud_provider(self) -> str:
+        return self.resource_attrs.get("cloud.provider", "")
+
     def resource_attrs_for(self, component: ComponentSpec) -> dict[str, str]:
-        base: dict[str, str] = {
-            "cloud.provider": self.cloud_provider,
-            "gcp.project_id": self.gcp_project_id,
-        }
-        overrides = self.component_types.get(component.type, {})
-        base.update({k: str(v) for k, v in overrides.items()})
-        return base
+        attrs: dict[str, str] = {k: str(v) for k, v in self.resource_attrs.items()}
+        ctp = self.component_types.get(component.type)
+        if ctp is not None:
+            attrs.update({k: str(v) for k, v in ctp.resource_attrs.items()})
+        return attrs
+
+    def metrics_for(self, component_type: str) -> list[MetricDescriptor]:
+        ctp = self.component_types.get(component_type)
+        return list(ctp.metrics) if ctp is not None else []
 
 
 # ---------------------------------------------------------------------------
@@ -106,11 +153,17 @@ class ProviderProfile(BaseModel):
 
 
 class PhaseSpec(BaseModel):
-    type: str = Field(description="Injector type: failure_spike | latency_degradation | stalled_job")
+    type: str = Field(
+        description="Injector type: failure_spike | latency_degradation | stalled_job | traffic_surge | pod_autoscale"
+    )
     target: str = Field(description="Component name this phase targets")
     start_offset: timedelta
     duration: timedelta
     magnitude: float = Field(ge=0.0, description="Injector-specific intensity parameter")
+    params: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Injector-specific extra parameters (e.g. baseline_replicas, peak_replicas)",
+    )
 
     @field_validator("start_offset", "duration", mode="before")
     @classmethod
@@ -120,7 +173,7 @@ class PhaseSpec(BaseModel):
         return parse_duration(str(v))
 
 
-class ScenarioConfig(BaseModel):
+class ScenarioConfig(VersionedContract):
     name: str
     extends: str | None = None
     phases: list[PhaseSpec] = Field(default_factory=list)
@@ -161,7 +214,7 @@ class TableSpec(BaseModel):
         )
 
 
-class SchemaConfig(BaseModel):
+class SchemaConfig(VersionedContract):
     batch_size: int = Field(gt=0, default=5000)
     tables: dict[str, TableSpec]
 

@@ -61,6 +61,7 @@ def _resolve_scenario(
         return base_scenario
     merged_phases = baseline_scenario.phases + base_scenario.phases
     return ScenarioConfig(
+        version=base_scenario.version,
         name=base_scenario.name,
         extends=base_scenario.extends,
         phases=merged_phases,

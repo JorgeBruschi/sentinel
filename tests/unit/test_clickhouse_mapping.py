@@ -244,7 +244,7 @@ class TestSchemaReconfig:
             if kind == "traces" and "trace_id" in new_cols:
                 new_cols["trace_id"] = "MyTraceId"
             tables_data[kind] = TableSpec(name=tbl.name, columns=new_cols)
-        return SchemaConfig(batch_size=schema_config.batch_size, tables=tables_data)
+        return SchemaConfig(version=schema_config.version, batch_size=schema_config.batch_size, tables=tables_data)
 
     def test_renamed_column_appears_in_insert(self, monkeypatch, schema_config):
         fake_client = MagicMock()
@@ -316,6 +316,6 @@ class TestRenderCreateTableDdl:
             if kind == "logs" and "body" in new_cols:
                 new_cols["body"] = "LogBody"
             tables_data[kind] = TableSpec(name=tbl.name, columns=new_cols)
-        modified = SchemaConfig(batch_size=schema_config.batch_size, tables=tables_data)
+        modified = SchemaConfig(version=schema_config.version, batch_size=schema_config.batch_size, tables=tables_data)
         ddl = render_create_table_ddl(modified)
         assert "LogBody" in ddl

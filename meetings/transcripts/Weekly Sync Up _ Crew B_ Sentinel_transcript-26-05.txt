@@ -1,0 +1,537 @@
+Luan Moreno Medeiros Maciel | 00:00
+Fuck. Boa tarde, boa noite.
+Speaker 2 | 00:03
+All by myself.
+Speaker 3 | 00:07
+Opa, boa.
+Luan Moreno Medeiros Maciel | 00:08
+Noite. See? Boa noite. Boa noite. Bem, vi que, ó, antes da gente começar, vocês foram de longe... A cru que mais discutiu, que mais avançou, que mais falou e tal. Eu não sei se isso é bom ou ruim, mas eu tô falando que isso... Toque mais gelo tá na crua anterior Nós estamos há duas semanas no projeto e eles ainda não entenderam o que era para fazer. Eles construíram uma infraestrutura do caralho. Uma porra que gera o dado, que joga no hotel e não sei o que. Beleza, eles mostraram, eu falei, ok, mas o que eu tinha pedido? E eles falaram, como? Eu falei, tá, eu tinha pedido para a gente ler o Spark Lista, né? O que tem dentro desse parque listado? É isso. Não sei. Vocês gastaram duas semanas construindo o gerador de dados para poder gerar o Spark History? Ele, sim. Eu falei... O que tem dentro do Spark History? Tem código do SQL para a gente poder fazer recomendação? Aí hoje eles entraram lá e viram que não tem. Bye. E joga tudo fora... A primeira coisa, a experiência que eu estou trazendo para vocês é que Esse é dos grandes problemas quando a gente está falando no nível C, no nível gerente, no nível abaixo do nível tcnico. Bye-bye. Fala Rafa, beleza? Vinícius, Kai, Lucas, Alex. Opa, e aí? Beleza? Esse é o primeiro nível. Que é exatamente entender que Eu tenho que entender o que eu quero. Quem é o dono do projeto? Só eu. Eu tenho que ter o que eu quero. Quotes of you? E dos problemas é achar que é simples, porque não é simples, parece simples talvez, porque a gente tem todo esse poder computacional, nosso dedo de fazer, e que é isso que resolve. Não é isso que resolve, o que resolve é comunicação. A comunicação tem que estar em dia, tá? Eu li tudo que vocês fizeram, tá? Eu resumi, li, hoje eu realmente passei a tarde toda passando ali. Eu vi que vocês já tiveram decisões sobre os frameworks, isso é uma coisa legal. Eu vi que vocês tentaram sincronizar várias vezes. Eu vi que o Adilson já puxou uma infraestrutura e já colocou pra funcionar e conseguiu o HyperDX, não sei o que é legal pra dar uma visão. É... Já consegui ver tambm que... O Bini trouxe resumo bem legal tambm em relação aos próximos passos, o que foi feito, quais seriam as atividades, enfim. E vi que vocês estavam parados nos acessos do repositório. A primeira coisa que a gente vai fazer aqui agora é coloquem o Git Handle de vocês aqui agora de novo, que eu vou conceder acesso como eu fiz com a CRU anterior e vocês já vão tentar fazer push lá para ter certeza que está funcionando 100%. E vocês têm acesso ao projeto. E aí depois eu quero que algum se habilite para fazer resumo para todo mundo. Do que aconteceu. Por gentileza. Vamos lá. Vamos abrir o... Tente nela. E vamos aqui É.
+Speaker 4 | 03:27
+Luan, só para aproveitar, a gente pensou em usar o Projects para colocar as atividades e começar a criar nossas brands para puxar, né? E eu acredito que a MEN vai ser protegida, né? Só você pode... Exatamente. Não, beleza. Cada faz o seu e manda pro request.
+Luan Moreno Medeiros Maciel | 03:49
+Exatamente. Beleza. Eu estou mandando os convites agora para todo mundo. Já dêem uma olhada aí se vocês estão recebendo.
+Speaker 4 | 04:11
+Em issues apareceu 22 issues já.
+Speaker 5 | 04:17
+Obrigado, tá macio. ¿Alguien que estaba testando parecida para criar? Todo bien.
+Speaker 4 | 04:24
+Não, agora que o Luan deu acesso, apareceu o... Os ishos aqui, né? é. Force. Railway Oxygen Identified for Crew B. Acho que você colocou, né, Luan?
+Luan Moreno Medeiros Maciel | 04:41
+Absolutely.
+Speaker 4 | 04:42
+Entendi. Entendi. É
+Luan Moreno Medeiros Maciel | 04:50
+Do caos, né não?
+Speaker 4 | 04:52
+Gosto do caos mesmo monte de coisa pra fazer.
+Luan Moreno Medeiros Maciel | 04:55
+Bye. 1, 2, 3, 4, 5, 6, 7, está faltando mais algum, quem está faltando? Do Juan. One day Vejo o Juan no entro. Beleza tá aí, ó, todo mundo. 8, né? São 8. 1, 2, 3, 4, 5, 6, 7, 8. Vejam aí, pessoal, o Git de vocês e vê se algum consegue. O Alex... O Caio e o Lucas já pegaram acesso? Vê se vocês conseguem fazer pull request, alguma coisa.
+Speaker 4 | 05:33
+O meu já está na fila já faz tempo.
+Luan Moreno Medeiros Maciel | 05:35
+Já né, eu vi lá Thank you. Tá, algum me atualizei?
+Speaker 4 | 05:45
+Issues eu consigo ver, os projetos ainda não. Eu estou.
+Luan Moreno Medeiros Maciel | 05:49
+Configurando agora. Eu estou finalizando a configuração para colocar tudo e atrelar ele ao projeto. Boa. 
+Ver se vocês conseguem acessar isso aqui. Eu acho que agora vocês devem ter acesso.
+Speaker 2 | 06:16
+Tá dando não encontrado.
+Luan Moreno Medeiros Maciel | 06:31
+Yes. 
+Pode ir me atualizando aí. Algum me atualiza?
+Speaker 4 | 07:14
+Estou dando só refresh na tela aqui, mas por enquanto nada. I proziecny.
+Luan Moreno Medeiros Maciel | 07:20
+Eu vou dar permissão para vocês, mas por enquanto me atualizem, o que vocês discutiram, onde vocês chegaram.
+Speaker 4 | 07:27
+Vitor, manda ver.
+Luan Moreno Medeiros Maciel | 07:32
+É de bala, Vitória!.
+Speaker 4 | 07:35
+Era o.....
+Speaker 5 | 07:40
+Esperaí, que estoy con... On va chercher à qu'il y ait Se lo pago a un...
+Luan Moreno Medeiros Maciel | 07:44
+No es. Está tudo certo. Nossa, ficou bonitinho, viu? Boa sorte.
+Speaker 4 | 08:03
+A gente não vai conseguir fechar isso, certo?
+Luan Moreno Medeiros Maciel | 08:06
+Vai conseguir fazer tudo.
+Speaker 4 | 08:08
+Tá bem, vai que agora eu consegui fechar.
+Luan Moreno Medeiros Maciel | 08:11
+Autônomo no fundo Menos puxar pro main, né? Que aí eu quero...
+Speaker 4 | 08:18
+Beleza.
+Luan Moreno Medeiros Maciel | 08:20
+É, eu quero dar uma... Olhadinha no que vocês têm.
+Speaker 5 | 08:33
+Da... Está movendo?
+Luan Moreno Medeiros Maciel | 08:34
+Sim.
+Speaker 4 | 08:36
+Sim.
+Speaker 5 | 08:37
+E... Boom! A gente teve uma reunião. Ontem, mais ou menos para a gente se alinhar em alguns pontos, especificamente como a gente iria trabalhar. O foco era alinhar o time, meio que definir algumas estratgias para a gente ir... Coordinando las engranajes para See? Facilitar o fluxo daqui para frente. A gente definiu ter algumas reuniões com mais frequência, ser mais ativos no grupo, tentar destravar se algum colega faz alguma pergunta. Todo el mundo, incluso si no tiene la respuesta correcta, intenta participar y engañar a los grupos. A του βι, ομά... Alguma estrutura inicial da pasta.cloud para a gente ir criando alguns KBs, alguns agentes, algum pattern que todo mundo iria seguir. Ou seja, se a Jison vai trabalhar com ClickHouse, eu vou ter acesso aos skills, aos agentes, aos KBs que ele vai estar utilizando. A gente compartilhar estruturas e... Aliendo, Chimi, de... Na forma como a gente iria trabalhar. Faltou alguma coisa? Algum consegue complementar?
+Speaker 4 | 10:10
+Это ясно.
+Speaker 3 | 10:13
+A gente tambm... Teve primeiro draft do que a gente poderia separar por pods, como que a gente iria separar os pods tambm. Pode do gerador, pode do... Do Crew.AI, o pod do... O pod do Crew, o pod do gerador e o pod do... А что такое инфра-деметрия?
+Luan Moreno Medeiros Maciel | 10:37
+Isso.
+Speaker 6 | 10:38
+Isso.
+Speaker 7 | 10:41
+E adicionando tambm, acho que cada tambm fez pouquinho da sua parte ali de exploração e tambm acho que depois o pessoal pode compartilhar. E eu sei que o Adilson trabalhou... Muito na parte de arquitetura, subiu ali uma stack local tambm, o Lucas tambm, e eu subi tambm.. Gerador já em Python enviando dados ali para clickstack em Docker mesmo, até dei push na nova branch aí que eu criei. Basicamente teve esses trabalhos tambm pontuais que ontem a gente se reuniu. Para tentar tambm integrar esses pedaços que ficaram pouco separados.
+Speaker 4 | 11:27
+Yeah, you look... O que a gente fez tambm foi não pensar ainda, eu sei que você pediu e até a gente vai confirmar, de não pegar nenhum dado de cloud, a sua ação inicial. Se você perguntar para a gente, vocês pegaram dados iniciais de cloud? Eu vou falar que não, se isso for uma tarefa... A gente pesquisa como que é isso. Mas por hora a gente vai usar fake mesmo, mtrica log e trace. Perfeito. Para isso, vai ter o menos matrix, ele gera as mtricas. Só que a gente não... Viu o formato ainda do... Da Azure, GCP, AWS, o formato do Ptelemetry de lá, de algum log de lá. Mas aí você me fala se a gente está fazendo a linha correta.
+Luan Moreno Medeiros Maciel | 12:20
+Qual que vocês acham que seria, na sua opinião, na opinião de vocês, O que vocês acham que seria... A primeira tarefa para vocês fazerem pódio pensa não pode qual seria vamos pensar em três podes né quais seriam as três tarefas principais. Na visão de vocês. Tá tambm deixa eu anotar aqui data generator né Perfeito, eu concordo. Ok.
+Speaker 2 | 12:49
+¿Y esto?
+Luan Moreno Medeiros Maciel | 12:52
+Un gesto-
+Speaker 5 | 12:59
+E... ¿Cajé qué? ¿No me atabela?
+Luan Moreno Medeiros Maciel | 13:03
+O data generator vai gerar o dado de hotel o ingestor vai pegar isso escrito em "Go Rush to Python" E o objetivo do ingestor é ingerir esse dado no ClickHouse, certo? Isso, exatamente isso. Quer dizer, mandar para o colector, mandar para o hotel e o colector insere, é isso?
+Speaker 7 | 13:26
+Essa não... -Is not on the scope of the generator? Could not be on the scope of the generator? -What.
+Speaker 4 | 13:34
+We thought, Luan, is to do it in the generator, it already sends to the hotel, already has a hotel connector within the same docker. -Why? Para a gente não ter gerador em outro lugar. Ele mesmo já gera... Podzinho que já faz a saída nele mesmo.
+Luan Moreno Medeiros Maciel | 13:56
+Beleza, mas aí você está acoplando o gerador com o ingestor.
+Speaker 4 | 14:01
+Isso. O que é isso?
+Luan Moreno Medeiros Maciel | 14:05
+E se eu tiver uma mudança no contrato do gerador e do ingestor.
+Speaker 7 | 14:13
+No gerador que eu fiz, eu tenho módulo chamado de exportes. Onde eu atualmente tenho dois exporters. Eu tenho exporter que vai enviar para o Hotel Collector e tem outro que envia diretamente para Click House. Talvez a gente possa trabalhar dessa forma, ter... Estar dentro do escopo do gerador, mas feito de uma forma modularizada. Entendeu?
+Speaker 4 | 14:40
+Vamos verdad.
+Luan Moreno Medeiros Maciel | 14:41
+A dejar que Carlos diga que está con el brazo levantado. Verdad.
+Speaker 4 | 14:46
+No, todo.
+Speaker 3 | 14:47
+Bien. No, un negocio que quería... Acrescentar em cima do que o Odilson falou, eu estava conversando com o Vinícius sobre essa ideia do gerador. Qui No momento a gente está gerando dados, certo? E logo em seguida nós vamos usar uma crew de agentes para poder identificar se está existindo anomalias e tal, fazer... O projeto em si. Só que como é que a gente faz para garantir que esses dados estão sendo gerados, estão de acordo com a realidade, estão de acordo com o que realmente é gerado nas nuvens, no GCP, no Azure e tudo mais, que isso a gente ainda não fez. Porque eu estava pensando naquele princípio, trust but verify. O que eu queria propor para vocês tambm não sei se vocês acham uma boa ideia de a gente pegar pipeline bem simples mesmo Só para pegar a estrutura de OpenTelemetry que cada uma dessas... Nuvem zero. Pipeline bem pequeno de... 
+Banco Transacional de E-Commerce, que tem uma camada Silver, Bronze, Gold... Я кому? Só para realmente comparar com o que o gerador está fazendo. Está gerando. Porque se a gente estiver fazendo errado, vai ser garbage in, garbage out. E a gente vai... Perder tempo fazendo, né?
+Luan Moreno Medeiros Maciel | 16:11
+Concordo.
+Speaker 3 | 16:11
+Era mais ou menos isso que eu queria levantar.
+Luan Moreno Medeiros Maciel | 16:15
+Concordo, mas a gente não precisa fazer o over-engineering. O que a gente pode fazer, na verdade, é raspar o esquema de hotel para a Zuri ou o GCP ou a AWS e daí criar gerador que você dá traço, AWS, traço, trace e ele gera o trace da AWS. WGCP, traço e gera. Aí funciona e eu concordo que esse é o caminho. O primeiro ponto que vocês têm que decidir é qual nuvem vocês vão ingerir, porque não adianta só gerar telemetry por gerar telemetry, vocês precisam gerar da nuvem para entender exatamente o que vocês vão lidar quando entrar lá na camada do CrayEye. Acho que a primeira coisa que vocês têm que decidir é, eu vou criar hotel gen... — Geneito, vai! Beleza! ele vai gerar, ele vai emitir de qual nuvem inicialmente. GCP AWS ou Microsoft, aí vocês vão ter que criar gerador real mesmo, ele vai ter que gerar exatamente a mesma coisa que os caras geram lá. Tem que ser 100% igual. Porque quando a gente mudar a chave... É a mesma coisa.
+Speaker 4 | 17:18
+O que eu pensei aqui, a gente está fazendo esse formato agora. O próprio Docker tem hotel aqui. Interno que faz essa geração, vamos dizer, para a gente não gastar muito tempo em criar ele em outro lugar. A gente vai criar ele aqui. E aí essa linha vermelha seria o Azure, eu peguei agora com esses três monitores que a gente vai coletar e cuspir a informação, mas eu deixei em vermelho, porque a gente não começou ainda. Seria uma segunda fase. A primeira é como fazer isso, como gerar isso. A gente já pode ver o formato para tentar seguir esse mesmo formato. O Caio talvez disse beleza, qual é o formato que a gente tem aqui? A gente simular, ele eu coloquei até aqui, é o.. O Kubernetes, Blob e Fila. Para a gente gerar o mesmo formato e mandar aqui. E aqui seria aquela opção. Seria hotel collector aqui e o outro seria aqui, ó. Por isso que eu deixei duas linhas pra cá e pra cá. Uhum. Peace. Пока. Mas sim, a gente pode iniciar a tarefa como fazer gerador de dados com os mesmos dados da Azure, por exemplo?
+Luan Moreno Medeiros Maciel | 18:36
+O que eu estou pensando, eu, Luan, tá? O que eu estou pensando é, você vai ter pod trabalhando no Data Generator, que ele vai ser hotel, de alta escala, que inicialmente ele tem dash azure, e ele gera tout Isso. E depois vocês vão implementar a AWS, depois vocês vão implementar o que vocês quiserem. Aí vocês escolhem qual é o primeiro, pode ser GCP, pode ser Azure, pode ser AWS, eu lembro que a gente tinha falado sobre GCP, mas se vocês quiserem fazer Azure está tudo certo. Não muda. Aqui a diferença não vai mudar. Eu acho que esse é o primeiro caso. Fazer isso completamente segregado. Só que a minha pergunta é o seguinte, esse gerador... O que ele faz? ¿Escríbe dónde? Porque el ingestor ele vai ter que se conectar a esse dado. O primeiro ponto é, na prática, vocês sabem como que esse ingestor que a gente vai criar se conecta com, por exemplo... Ué, Jô?
+Speaker 6 | 19:42
+Só uma dúvida, a gente precisa pegar os dados direto da Azure ou a gente vai gerar o dado mesmo? Porque OPT-Elementry é template. Na verdade, cada nuvem tem especificidades, mas.. O cor ali, a espinha dorsal do que ele cospe, ela é padrão para qualquer nuvem, né? A gente consegue gerar o que é específico para cada Depende do de telemetria que a gente está mapeando.
+Luan Moreno Medeiros Maciel | 20:04
+Isso, a ideia é criar gerador de dados para a gente não ficar dependente da nuvem agora, que vai ser exatamente igual ao nuvem. E aí beleza, aí você tem gerador. Mas depois a gente vai matar esse gerador quando conectar lá no ambiente de dev e vai se conectar direto no Azure. A pergunta é, como que a gente se conecta no Azure?
+Speaker 4 | 20:24
+Eu vi, Luan, que é Service Principal mesmo. Service Principal conectada dentro da configuração do hotel rodando, coletando a mtrica do Application Insights ou do Azure Monitor. Mas é diretão. É bem...
+Luan Moreno Medeiros Maciel | 20:41
+Isso. Aí o ingesto... Ele vai ter que, como a gente não vai ter isso, Esse ingestor vai ter que ler o que? O que ele vai ler no gerador de dados? O gerador de dados vai jogar o dado aonde para você pegar?
+Speaker 7 | 20:55
+É isso que eu estava pensando.
+Speaker 4 | 20:58
+Seria local por hora, no Docker local, E mandar para o Ele tem três formatos que a gente vai escrever.
+Luan Moreno Medeiros Maciel | 21:03
+ClickHouse. Mas ele escreve JSON? Ele escreve JSON lá?
+Speaker 4 | 21:09
+JSON... Plaintexte? E outro Jason com mtrica, teoricamente, né? Você e dois Jasons.
+Speaker 6 | 21:19
+Aquí adiós. Estrs o amados.
+Speaker 4 | 21:21
+Vai simular log... Trace e o outro por exemplo, logs, se você for entrar até no ClickHouse e ver mtrica de Kubernetes, é de log pura.
+Luan Moreno Medeiros Maciel | 21:24
+Os três tipos, entendi. Porque.
+Speaker 4 | 21:35
+É plaintext. Dan, daarna, in ClickHouse, dit verandert in SQL, dan, my idee is nie te het nie net een format, maar te het n formats, pra, ons te het, as ons logies van andere plaatsen lees. A maioria de Song. Que é o formato que a gente pega, mas eu acho que o plaintext tambm é legal trazer informação.
+Luan Moreno Medeiros Maciel | 22:00
+Vocês deram uma olhada nesse conector chamado... O TLP.
+Speaker 6 | 22:05
+O PTLM FlexPot que você está falando.
+Speaker 4 | 22:07
+Né? Que é o protocolo que usa, né? Tem isso. O protocolo que usa de conexão do hotel, que é esse agente coletor que vai fazer, é ele que a gente vai conectar na Azure, teoricamente. Tem vários tipos de conexão, poderia ser na cota 4.3, mas a gente vai buscar Isso é decidido na hora da coleta do agente para fazer o de conexão direto nesse protocolo.
+Luan Moreno Medeiros Maciel | 22:34
+O que eu entendi é que o hotel GEM... Ele vai escrever Arquivo. JSON, TXT, whatever. Beleza. E aí, o ingestor, inicialmente, ele vai ter... Receiver que vai ser Lee esse JSON TXT e tal, mas que eventualmente a gente vai mudar ele para se conectar lá na porta Desse cara. E puxar o dado.
+Speaker 4 | 23:05
+Vai puxar o dado... E aí ele já vai ter a saída pro ClickHouse.
+Speaker 6 | 23:11
+Deixa eu fazer uma pergunta idiota. A ingestão tem que ser real-time ou não? Thanks. Você acha que é? Na minha opinião, você acha que é em real tempo?
+Luan Moreno Medeiros Maciel | 23:19
+Não a análise, a ingestão. A análise não, a ingestão sim.
+Speaker 6 | 23:23
+E pra que a ingestão tem que ser real-time se a análise não vai ser?
+Luan Moreno Medeiros Maciel | 23:27
+Porque a gente vai entender histórico para depois conseguir entender o que vai ser real-time para poder entender o histórico e tomar ação em cima disso. A injeção tem que ser sempre real-time. Porque inicialmente a gente não consegue analisar real-time, mas depois que eu tiver uma base histórica eu consigo analisar o que aconteceu porque eu tenho baseline. Aí o cara vai recebendo e a gente vai começando a ter proatividade em cima disso.
+Speaker 6 | 23:54
+Eventualmente, a análise vai servir o time porque você quer ter ação em cima perguntando, eu pergunto para idiota porque eu estou por fora do que estava acontecendo..
+Luan Moreno Medeiros Maciel | 23:57
+Do... Isso, depois eu quero ter ação instantânea ali em cima disso. Eu estou e é difícil, porque, por exemplo, eu estou pensando, vou pegar exemplo muito clássico aqui.
+Speaker 6 | 24:05
+Não é idiota não.
+Luan Moreno Medeiros Maciel | 24:10
+Cara, Black Friday. O protetico Bernet está fazendo auto... Qual o nome que eu me esqueci? Que ele vai crescendo podes de uma vez infinitamente. Isso, fazendo outscale lá e a gente tá captando isso e a gente consegue identificar alguma coisa em tempo de execução, bem perto do tempo de execução e conseguir dar uma informação dos agentes, falar, olha, você vai rodar fora de budget, vai te custar tal coisa, tem pod agora, tem cluster agora escalando que saiu de 30 pods pra 200 pods, será que você não quer dar uma olhada nisso não? Insight, vem insight lá pro cara, entendeu? A ideia é a gente ser reativo o máximo possível. Por isso que a gente vai usar a stack do ClickHouse, para receber esse dado em tempo real e conseguir fazer algo. E aí a gente vai ter que trabalhar, Rafa, com... Aí que vem a parada, né? Vai ter que ser essas três diferenças de como a gente vai lidar com o dado. Tem tempo real, meio real e bet. A gente vai pensar nessas três camadas tambm.
+Speaker 6 | 25:10
+Se a gestão é tempo real a gente já matou o arquivo, né? Ele não pode ser arquivo, ele tem que ter gestor e jogar esse em lugar que a gente consiga transacionar ele. Porque estou aqui e você já matou isso Provavelmente.
+Speaker 7 | 25:20
+Kafka, talvez... On peut absolument.
+Speaker 4 | 25:25
+Pode rodar local tambm, né? Não.
+Speaker 6 | 25:28
+Você pode rodar...
+Luan Moreno Medeiros Maciel | 25:29
+Eu gostaria de ter Kafka em vez, porque a gente já fazia com que esse Data Generator jogasse no Kafka e esse OTLP que provavelmente tem o conector com o Kafka já leia e já insere dentro do ClickStack. Será que dá para fazer? Vamos perguntar aqui. Boa.
+Speaker 4 | 25:46
+Boa, eu vou colocar aqui na arquitetura. Cidade. Não, dá sim, de boa. Já fica rolando local aqui, roda de boa.
+Speaker 2 | 26:02
+Rapaz, eu tenho medo desses negócios rodarem de boa.
+Luan Moreno Medeiros Maciel | 26:05
+Na Ele tem aqui conector nativo.
+Speaker 4 | 26:08
+Minha máquina roda na minha máquina roda Okay.
+Luan Moreno Medeiros Maciel | 26:18
+Okay. A gente poderia tambm...
+Speaker 4 | 26:38
+Já ficou acordado com Kafka?
+Speaker 6 | 26:41
+Eu acho que tem que ser, né? Se o requisito é esse, não tem muita opção, né?
+Luan Moreno Medeiros Maciel | 26:45
+É.
+Speaker 4 | 26:46
+Se o cliente pediu, o cliente falou.
+Lucas Tancredi | 26:49
+Tem.. Dentro do Peter Nemitz tem tal do Collector. O Collector, ele faz.. Eu não vou saber explicar muito tecnicamente, mas ele já tem padrão meio que com Kafka, e aí ele faz essa inserção tanto em batch quanto em real-time, e eu acho que ele chega a ser real-time, aí teria que dar uma olhadinha melhor. Ele tem sistema de exporter lá e tal, não sei explicar muito bem tecnicamente. Mas já tem por padrão, entendeu?
+Speaker 4 | 27:17
+Ele já tem.. Ele Mas mesmo não precisaria, porque eu gero o dado, mando para o Kafka e crio qualquer outro hotel em qualquer outro lugar para pegar do Kafka.
+Lucas Tancredi | 27:21
+Esse coletor do próprio telemetro.
+Speaker 4 | 27:35
+Não necessariamente precisa estar junto.
+Lucas Tancredi | 27:43
+Mas eu não entendi porque a gente vai usar o Kafka se a gente já tem algo que é?
+Speaker 6 | 27:46
+É nativo. O Collector já faz isso.
+Lucas Tancredi | 27:47
+Se o Collector já faz isso. Por que eu vou configurar Kafka se já tem algo padrão? Que se conecta ao OpenTelemetry e joga isso dentro do ClickHouse pra gente, entendeu?
+Luan Moreno Medeiros Maciel | 27:57
+E a gente precisa testar. Como que a gente testa?
+Speaker 4 | 28:00
+Yeah, just go.
+Luan Moreno Medeiros Maciel | 28:01
+See. Como que a gente gera o dado, como o dado é escrito em algum lugar e como ele é escrito dentro do Click House, porque pelo que eu entendi, o conector que a gente tem que já faz isso direto é conector que se conecta lá a alguma coisa e esse conector faz. O que a gente talvez tem que fazer é o gerador escreve nesse conector ou o conector lê. A gente tem que entender isso. Para poder reduzir.
+Speaker 4 | 28:27
+Vou deixar com a gente.
+Luan Moreno Medeiros Maciel | 28:30
+¿Pero sobre acuario?
+Speaker 4 | 28:32
+Não, a gente vai usar o Kafka mesmo. Vai usar o Kafka pra - Porque tem nome bonito.
+Luan Moreno Medeiros Maciel | 28:35
+Isso. Mas por que o Kafka?
+Speaker 4 | 28:40
+- É Porque ele pode usar o agente nativo, essa parte...
+Luan Moreno Medeiros Maciel | 28:40
+Verdade, ele tem mesmo. Eu gosto. - - Não, eu sei, mas será que tem uma forma que nem, por exemplo, o Lucas falou de já ter conector que já faz isso direto, talvez, por exemplo?
+Speaker 4 | 28:59
+Conector que manda direto para o Kafka, você.
+Luan Moreno Medeiros Maciel | 29:01
+Disse? Não, que manda direto para o... No clickstack aqui?
+Speaker 7 | 29:08
+Posso compartilhar.
+Speaker 4 | 29:09
+A tela.
+Luan Moreno Medeiros Maciel | 29:10
+Pode, compartilhe aí. E aí.
+Speaker 7 | 29:17
+Viziei consușivării din.
+Lucas Tancredi | 29:19
+É porque, para trazer.. É porque o tcnico do hotel muito dessa parte não fica difícil, mas é o seguinte... A gente tem código, tem pipeline. Aí a gente tem SDK do hotel que fica lá dentro vigiando, correto? Aí ele vai emitir o OTLP lá. E o padrão vai ter o hotel que é o hotel collector, nesse caso. Aí ele tem tal de receivers, processors e exporters. E ele já faz essa parte automática, porque ele utiliza a Kafka... Ele consegue chegar near real time. Eu não tenho certeza se ele chega real time. E sim, eu tô lendo aqui. Ele já faz essa... Ele já joga isso pra dentro do Click House, entendeu? Entendi. A gente criar Kafka não tem necessidade, porque o Hotel Collector, ele já faz isso. Ao invs do Kafka aí, o Hotel Collector já faz esse... Já joga isso pra dentro do Click House, basicamente.
+Speaker 7 | 30:11
+É isso que você tá falando, né, Lucas? É, não sei se tá vendo.
+Luan Moreno Medeiros Maciel | 30:14
+É isso. Eu acho que é exatamente isso que você tá falando, é.
+Speaker 7 | 30:17
+O gerador que eu fiz pode passar pelo Collector ou ele pode escrever direto no Clicker House aqui.
+Luan Moreno Medeiros Maciel | 30:27
+Entende?
+Speaker 6 | 30:29
+Mas peraí, o gerador gravando direto no ClickHouse, ele não funciona, porque a gente tem que ter uma interface no meio aí que vai simular o que vai ler. O esporte e gravar no ClickHouse. Essa parte do gerador, ela para a gente não funciona aqui.
+Speaker 7 | 30:45
+Você fala essa é a rola aqui ou tambm... É essa aí.
+Luan Moreno Medeiros Maciel | 30:50
+Não, só essa. A outra eu estou vendo que está funcionando bem. Você tem exportador Ele gera hotel IP exporter que passa pelo Hotel Collector e o Hotel Collector escreve no click stack. 
+É isso?
+Speaker 7 | 31:12
+Nice. 
+A gente não... Tá a gente não vai ter mais essa... A figura do ingestor, vamos dizer A figura do ingestor a gente tem, que seria o Hotel Collector, mas a gente não vai mais criar esse cara.
+Luan Moreno Medeiros Maciel | 31:43
+Essa é a pergunta.
+Speaker 6 | 31:46
+E eu faço mais uma pergunta. A gente tem que usar o ClickHouse? Não pode usar o ClickStack? Que ele já é pronto para receber o hotel? É o ClickStack Se for o ClickStack, ele já tem o eleitor.
+Luan Moreno Medeiros Maciel | 31:55
+Mesmo. É o ClickStack. Ele já escreveu direto, mas é o ClickStack mesmo.
+Speaker 6 | 32:04
+Preso nele, né? A gente não precisa dessa etapa.
+Speaker 4 | 32:18
+A gente vai criar o nosso ou vai criar o nativo? Porque tanto faz, né, Luan? Se estiver rodando num dockerzinho dentro do gerador ou estiver dentro do Click House, é a mesma coisa.
+Luan Moreno Medeiros Maciel | 32:29
+Você vai manter... Não, contanto que quando a gente mude, ele literalmente faça, pra mim, tanto faz.
+Speaker 6 | 32:38
+Galera, sempre feature com contrato no meio. A gente quebra tudo e monta isso igual Lego. E aí a gente tira o coletor e aponta para o Eijo, para a AWS e ele funcionou.
+Luan Moreno Medeiros Maciel | 32:50
+O que eu tô pensando aqui, ó? Aí vocês me falam aí Deixa eu só compartilhar aqui tambm. 
+Smile. Don't. Tem o hotel gen aqui que gera D'accord ?
+Speaker 4 | 33:18
+Até o próximo vídeo.
+Luan Moreno Medeiros Maciel | 33:24
+Aí, esse hotel aqui... Pelo que eu entendi, a gente tem Esse cara aqui, ó. O protocolo aqui Hotel IPGRPC 4317. Ele vai exportar Ele vai mandar para hotel collector.
+Speaker 4 | 34:08
+Indiferente de onde vai estar esse colete, tanto faz onde ele vai estar.
+Luan Moreno Medeiros Maciel | 34:13
+It would say Stan Jalone Como o Vini colocou ali, ou já vai direto pro clickstack. Mas a ideia, como o Rafa falou, o certo é a gente criar cada componente com contrato de entrada e saída, porque aí vira uma parada de Lego. A gente tira, remove, coloca, faz o que a gente quiser. E aí ele faz.. Late-setting cert. Dentro do clickstack, porque eu acho que o clickstack ele já tem toda essa parada, ele já entende tudo automaticamente Ele tem aqui, ó. Og klikk steg "click house" Turkstek. Ok, seria isso. Ace?
+Speaker 4 | 35:01
+Só preciso entender se o gerador já consegue mandar para esse protocolo Pro collector mandar. Não geraria nenhum arquivo, nem nada, né? Ele só deixa...
+Luan Moreno Medeiros Maciel | 35:14
+É, ele vai ser pro gRPC. Por isso que eu acho que ele já vai direto, ó. Ele já tem SDK conectado que ele manda para esse conector já entende e já envia direto, entendeu?
+Speaker 6 | 35:27
+Feliz.
+Speaker 4 | 35:38
+Teria a opção de colocar o Kafka tambm ou.
+Luan Moreno Medeiros Maciel | 35:40
+Não? No. Deixa quieto o Kafka. Para ficar simples. 
+Eu vejo três tarefas aqui, né? Beijo. Pode ir Ir ao hotel Gen, Pode dois. Criar o hotel collector O pó de três. 
+Fazer o levantamento da infraestrutura- Deixa eu ver aqui o que ele me recomendou.
+Speaker 5 | 36:55
+Aí eu tenho uma dúvida. Entre o Generator e o Collector, a gente vai seguir esse protocolo. Hoje as diferentes nuvens conseguem apontar para esse mesmo protocolo para que funcione do mesmo jeito?
+Luan Moreno Medeiros Maciel | 37:11
+Perfeito, exatamente. Esse protocolo TLPGRPC4317 é o protocolo que a gente vai conseguir receber das nuvens. Meio que a gente vai matar o gem e vai conectar ali no Azure Monitor, por exemplo, e aí automaticamente ele vai começar a mandar para a gente essa informação.
+Speaker 5 | 37:29
+Isso a gente entraria em cada uma das nuvens e configuraria esse.
+Luan Moreno Medeiros Maciel | 37:33
+Protocolo? Exatamente, para enviar.
+Speaker 4 | 37:37
+Nem precisa porque é nativo, né? Você vai conectar nessa porta, ele já vai vir em formato.
+Luan Moreno Medeiros Maciel | 37:46
+É, ele já cospe o dado bonitinho.
+Speaker 4 | 37:48
+É. Se só eu falar eu quero conectar na Azure por esse protocolo. Ele já que ele tem que pegar esse formato e já manda. Você não tem que configurar nada lá. Já é disponível uma porta disponível para conectar. Mas claro, e alguns serviços específicos. Eu vi que só dá para fazer isso no monitor e no application insights na Azure. Agora no GCP e AWS precisa pesquisar.
+Speaker 2 | 38:09
+Na Google dá pra fazer no export, no PubSub, em Storage, em Manager.
+Luan Moreno Medeiros Maciel | 38:14
+Boa.
+Speaker 4 | 38:14
+Já estão disponibilizando tudo.
+Speaker 2 | 38:16
+Boa. Eu coloquei lá no chat lá tambm os exporters.
+Luan Moreno Medeiros Maciel | 38:22
+I'd spinny visit that. Bom demais! Bye.
+Speaker 7 | 38:26
+Eu acho que esse hotel coletivo não estaria muito...
+Luan Moreno Medeiros Maciel | 38:31
+Serem muito o quê?
+Speaker 7 | 38:33
+Esse Hotel Collector não está muito acoplado à infra do Clickstack? Será que faz sentido em ter botes separados?
+Speaker 6 | 38:53
+Esse cara é quem faz a conversão.
+Speaker 7 | 38:55
+Por exemplo, quando a gente sobe serviço no DOC, por exemplo, tem por exemplo, É uma imagem lá, se eu não me engano, que se chama ClickStack All-in-One. Ele meio que coloca tudo em.. Hotel Collect, o Clickstack, tudo numa mesma imagem.
+Speaker 4 | 39:16
+É, mas aí tem pod... É, mas é porque tem pod docker... Que sobe com config. Teoricamente é só essa camada do meio o collector é container a mais só para fazer a conexão de dados entre o Collector normal e o ClickStack. Mas pode rodar isso em qualquer lugar. Tanto faz.
+Lucas Tancredi | 39:47
+O Kafka... Aí de novo, né? Estava lendo aqui o Kafka depois, se a gente realmente estaria para usar depois o Kafka escutando o Collector, se a gente tivesse vários consumers, né? Aí vai ter o que colega falou aqui agora, que eu não tô em casa. Mas aí você consegue jogar depois pro Delta, pro S3, né, tanto faz. Aí vai, né? Pra dentro do ClickStack, pra vários lugares. Aí dá pra usar o Kafka depois disso, no caso. É, legal. Aí mantm a parada real-time e inserir em vários lugares ao mesmo tempo.
+Luan Moreno Medeiros Maciel | 40:17
+Né? É, isso é legal. Se a gente quiser sair do ClickStack depois, né?
+Speaker 4 | 40:22
+Mas a gente não está deixando nada por storage né Luan? Nada de leitura de arquivo, nem nada. Não, beleza.
+Luan Moreno Medeiros Maciel | 40:30
+To death. Beleza. Agora a gente decidiu "create hotel gem"... O que vocês querem? A gente vai emitir os três, né? Na verdade a gente tem que focar, não em emitir os três, a gente tem que focar em emitir o que a cloud emite, né? Por enquanto. Nesse caso, qual vai ser a primeira cloud que a gente vai seguir aqui?
+Speaker 4 | 40:58
+Eu sou o Ezior, mas quero ver aí a votação.
+Speaker 7 | 41:02
+A votação do GCP, que eles votam no.
+Luan Moreno Medeiros Maciel | 41:05
+Discord. É, por.
+Speaker 5 | 41:06
+Votação tá ganhando o GCP.
+Speaker 4 | 41:08
+Vamos lá, peraí. Votação... Bora receber. C'est bien loin.
+Luan Moreno Medeiros Maciel | 41:19
+Oui ?
+Speaker 4 | 41:20
+¿Qué se te...?
+Luan Moreno Medeiros Maciel | 41:22
+GPC. Eu pedi para ele simular aqui. Para mí. ¿Cómo sería si... O que sairia do pódium interessante aqui, ó? Só para vocês entenderem. Aqui é GCP, né? Estabelecemos que vai ser GCP. Beleza. Achei legal o que ele cuspiu aqui. Ver se faz sentido. O que ele vai cuspir do Jason? O primeiro JSON que ele vai cuspir vai ser esse aqui, ó. 
+Ele vai cuspir isso aqui mais ou menos. Bye-bye. Aí esse cara... Ele vai... Ser comprimido lá no hotel E aí, no Jason? Depois do processamento, Ele vai gerar isso aqui. Descar aqui. O segundo vai gerar... No segundo ele vai gerar isso aqui, para a gente ver o que vai ser gerado em cada dos lados. E aí, resultado final... הוא יגרם basicamente payload desse jeito aqui, ó.
+Speaker 4 | 42:57
+Isso a gente não tá especificando nenhum serviço, né, Luan? Não.
+Luan Moreno Medeiros Maciel | 43:00
+É só pra ter uma ideia do que mais ou menos ele vai cuspir. Ele vai cuspir mais ou menos isso aqui, ó.
+Speaker 2 | 43:05
+Ô Luan, eu tenho pouco diferente isso daí, cara. Eu tô no GCP direto, né? Pouco não, muito diferente do que tem aí.
+Luan Moreno Medeiros Maciel | 43:15
+Não, mas aí tudo bem. Porque pra cada nuvem vai ser diferente realmente. A gente vai ter que estruturar a moda... Tá. Aqui, ó. Se trouxe inclusive... Muito importante. A gente vai ter que pensar na modelagem de dados, porque o hotel, eu acho que por mais que ele seja padronizado, cada nuvem lida de uma forma pouquinho diferente com ele. A gente vai ter que ter uma modelagem de dado. 
+Não pode vi. Desenvolver o Telgem O pod 2 vai desenvolver o hotel collector, o pod 3 vai desenvolver a infraestrutura e a modelagem de dados básica para entender os constructs como a gente vai armazenar essa informação. E aqui tem muita pesquisa, viu? Porque a gente não ainda qual é a estrutura, a gente não ainda como que esse dado vai chegar entre eles. Vocês vão ter que trabalhar bem juntos os pods para poder entender que nem o que o Rafael falou, o que importa é o contrato. O que a gente tem que entender é o seguinte, vocês têm que começar com o trato aqui. O que todos os pods têm que entender entre eles? Cara... Quando esse cara gerar esse dado, O que o hotel collector tem que receber e o que ele tem que cuspir? E aí, de novo, o que o clickstack tem que receber e o que o clickstack tem que cuspir? Se a gente tiver contratos entre eles, fica ridiculamente fácil de desenvolver e a gente não vai se quebrar no caminho. Mas se a gente não desenvolver pensando em contrato entre eles, a gente está fodido do dia 1. Yeah.
+Speaker 4 | 45:06
+Oi. Dami, o que seria contrato? Não sei se é só... Beleza, contrato, a gente o que é, o que faz, é só documentação?
+Luan Moreno Medeiros Maciel | 45:15
+É, não, basicamente... Pode.
+Speaker 6 | 45:17
+Falar. Foi mal. Não, pode falar. O contrato... O contrato é a forma que vai ser mandado na ponta que a outra ponta tem que receber. Ele é o formato que tem que ser validado na saída e tem que ser validado na entrada e ele tem que ter o mesmo formato ao longo do caminho. Se a gente definir que vão ter três campos na saída, tem que ter três campos na entrada com a mesma formatação.
+Speaker 4 | 45:39
+E você cria uma automação de validação ou você só documenta isso?
+Speaker 6 | 45:44
+Você usa o pai dante para fazer isso, mas quando a gente está falando de contratos, na verdade é o seguinte, quando você vai gerar... O gerador vai falar para mim o seguinte, olha, aqui no hotel ele vai ser gerado com o campo A, B, C e D, ID numrico e vai dar uma estrutura para essa saída. Essa estrutura tem que ser a mesma estrutura da entrada do colector. A mesma coisa, dentro do Collector, a gente vai fazer a conversão. TCP ou HTTP, ele vai ter a mesma coisa, vai ter contrato de saída que tem que ser o mesmo contrato de entrada lá dentro do Click House, entendeu? Aí que a gente faz a normalização dos dados.
+Speaker 4 | 46:24
+Tá bom, beleza.
+Luan Moreno Medeiros Maciel | 46:25
+Ou seja, a entrada aqui Eu saí daqui. ドン ね Na verdade é o inverso aqui e entra aqui. Daqui alguma coisa, entra aqui é validado, e aqui alguma coisa e entra aqui é validado.
+Speaker 4 | 46:44
+Validado o que você diz é alguma coisa de validação. Ou não necessariamente agora. Isso.
+Luan Moreno Medeiros Maciel | 46:50
+Vamos pensar. Na verdade... Pergunta é boa, porque se a gente não entender isso depois, meu filho, Stop.
+Speaker 6 | 46:56
+É pau na... Você não tá mostrando a tela não, tá louco?
+Luan Moreno Medeiros Maciel | 46:59
+Eu estou falando, se a gente não entender esse abstract aqui, depois, meu filho, já era, viu? Vou pegar... 
+Botar aqui só pra você Eu sei que na verdade você já você só está perguntando para botar todo mundo na mesma página, mas beleza, porque isso aqui é extremamente importante. Hey. 
+Imagina aqui para mim, e aí a gente vê o exemplo. 
+Seria isso aqui, ó. Falando, ó. Fui. Esse cara vai cuspir alguma coisa aqui, ele vai ter que receber pipeline chamado string stage que é literal, que é chamado bronze, silver e tal, ou seja, a gente está estruturando o que a gente vai receber e o que a gente vai tambm dar e o que vai receber do outro lado é tudo via contrato. Entendeu? E aí esses contratos são versionados tambm, porque a gente pode ter versões diferentes.
+Speaker 4 | 48:31
+Entendi, só tem essa dúvida que beleza, a gente tem esse formato, entrada e saída e tal, Você grava em algum lugar isso, você valida isso, você tem script para isso, uma automação, ou não precisa precisar nisso agora?
+Luan Moreno Medeiros Maciel | 48:46
+Não, lá na hora que a gente estiver construindo o Hotel Collector, você vai ter uma classe que você vai chamar Paidentic. E essa classe herda modelo base, e aí ela te fala, pô, você vai receber aqui na porta, sei lá, whatever. Quando chegar aqui, ele valida na hora. Bate na hora e valida o contrato.
+Speaker 4 | 49:05
+O PyDentic é módulo dentro do Python. Tem o PyGo tambm?
+Luan Moreno Medeiros Maciel | 49:09
+Esse é... Eu Eu acho que nesse caso do gol a gente vai validar pelo protobuff, eu não sei no Rust como é que é, eu não sei, eu não conheço o Rust.
+Speaker 7 | 49:11
+Ia falar o Golden Age aqui, né?
+Luan Moreno Medeiros Maciel | 49:23
+Tambm conheço muito pouco. E aí vai vir a pergunta do dia. A gente falou de desenvolver o Hotel GEM. Beleza, esse aqui pra mim pode ser desenvolvido em Python se vocês quiserem, pra mim foda-se. Agora, esse aqui importa. Esse que importa. Vocês concordam ou não? Se vai ser uma linguagem já compilada, se não vai ser uma linguagem compilada, interpretada, tem diferença aqui. Não? O que vocês acham? Tem que ser né?
+Speaker 7 | 50:01
+Performática.
+Luan Moreno Medeiros Maciel | 50:02
+Tem que ser performática, né? Eu acho que o Python aqui, ele não vai nem... Ele não vai nem correr bem, nem voar bem, nem nadar bem, eu acho.
+Speaker 7 | 50:10
+Poderia ter Java aí tambm.
+Luan Moreno Medeiros Maciel | 50:12
+Porra, aí você quer me fuder? Porra, toda hora. Java? Caralho, vi. Tô zoando, mas quem for ficar aqui, ó, nesse pod do pod 2, eu acho que o que eu queria ver aqui do time é desenvolver as três. E a gente fazia stress test, foi.
+Speaker 4 | 50:33
+Tem uma pergunta. A gente vai focar muito mais nessa arquitetura do hotel do que no próprio Crew AI? Por quê? Imaginei que o generator é só generator para a camada de automação, de agêntica, seria onde a gente focaria mais tempo nisso. Mas não, você está pedindo para ir no detalhe do hotel, tudo isso, né? Porque imaginei a gera dado normal lá e aí depois disso a gente vai... Isso é importante. Para.
+Luan Moreno Medeiros Maciel | 51:09
+Caralho, eu vou falar porque eu acho importante quem achar que... Que discorda, não tem problema, a gente discute. O que acontece? Aqui, eu vou chamar isso aqui de fase 1. Porque essa é a fase da ingestão. O que acontece? Quando a gente chegar na fase 2, que é aqui, vamos botar aqui fase 2 em análise. 
+O que acontece? E aqui sim é o que você falou. Pô, aqui vai ter minha frota de Crayi.
+Speaker 4 | 51:45
+Eu imaginei que a gente focaria muito mais nisso, mas não, a gente está focando...
+Luan Moreno Medeiros Maciel | 51:51
+O tempo que você vai passar aqui vai ser... Eu te garanto. Esse tempo aqui vai ser infinitamente maior do que esse tempo que você vai gastar aqui. Porque aí, cara, a gente tem o dado lá na camada crua do clickstack. Vamos supor. Aí a gente vai começar a falar. Pô, beleza. Com esse dado... A gente vai fazer o que agora? Pô, a gente vai configurar uma frota de agentes inicialmente pra ler. Como que a gente vai ler? 1 vai ler 3. O outro vai letal. Beleza. E depois? Vai fazer o quê? Entendeu? Aí a gente vai, vai segregar por vai ter especialista de Kubernetes, vai ter especialista, aí a gente, aí eu não sei, aí aqui vai gastar muito tempo, na minha opinião, muito mais do que você gastaria, do que você vai gastar nesse primeiro cara aqui.
+Speaker 4 | 52:31
+É, porque eu pensei se a gente importar dado pro ClickStack, qualquer dado lá deixa correndo alguma coisa no CSV, sei lá, a gente já pode trabalhar no Creel, na segunda fase, porque é só o dado estar no click stack mas você está focando nos protocolos nos contratos, no de código que a gente vai ter o de ingestão tem tudo isso, né?
+Luan Moreno Medeiros Maciel | 52:57
+Eu quero porque essa é a base principal do projeto. Depois que a gente conseguir pelo menos fazer isso aqui estiver redondo, eu sei que na hora em que eu gastar tempo aqui e eu literalmente matar isso aqui... O projeto já está pronto, já. Porque eu sei que a gente tem análise de dado real, a gente tem entendimento de separação da crew, entendeu? Eu pensei da gente literalmente fazer o arroz com feijão bem feito de ingestão para garantir que o dado entre no clickstack e isso está rodável. Por quê? Eu vou te falar por quê. Porque o meu medo é, beleza, vamos colocar qualquer coisa aqui no clickstack e vamos analisar. Legal. Só que aí a gente vai desenhar a arquitetura do Cru.ai pensando no formato inicial desse dado cru aqui. Só que esse dado cru vai mudar porque a gente está trazendo aqui. A gente ainda vai ter que pensar o seguinte, cara, essa cru que vai analisar vai ter que ser uma cruz de gcp uma cruz de azuri e uma cruz de adagas ou não ela vai ser cruz genrica a gente só vai saber isso quando a gente realmente começar a ter gcp E depois a gente tem a WS. E depois a gente tem... Não, AWS não. Azure e AWS último. Porque puta que pariu. Aí é AWS aqui por último. Угу. Beleza. Faz sentido para vocês ou não? Não, sim. Boa. Se não fizer tambm... Tá tudo certo, a gente repensa. Todo mundo faz sentido?
+Lucas Tancredi | 54:22
+Só me tirou uma dúvida aqui, já que... Tô pensando aqui por conta da infosite tambm, né? Ahn... Lá a gente joga dentro do... Como é que fala? Lá ele observa a máquina e joga dentro do lake, correto? E aí depois a gente passa a ser dentro do Databricks.
+Luan Moreno Medeiros Maciel | 54:39
+Isso, exatamente. É isso que acontece.
+Lucas Tancredi | 54:41
+A gente não mais, né? Mas... Para, cara. E beleza. Mas aí, por que a ideia é que a gente já... Fazer o processo e jogar dentro do Click House. Já pensando no... No real time?
+Luan Moreno Medeiros Maciel | 54:55
+Isso. Pode por causa disso.
+Speaker 6 | 54:57
+Ir comendo.
+Speaker 5 | 54:58
+É.
+Luan Moreno Medeiros Maciel | 55:00
+E por causa que o click stack já oferece uma stack inicial de inserir o dado todo e ele já lida com isso muito melhor que o Databricks. Eu tenho que pegar, decompor a porra, fazer lake flow e não sei o que. Não, ele já insere no store que eu posso fazer query em cima disso, tá aquele JSON lá complexo pra caralho e eu consigo acessar rapidamente essa informação.
+Lucas Tancredi | 55:20
+Aí eu tambm fiquei com essa dúvida, o Jason tem protobuf. Aí, a gente escolhe, tem alguma diferença? Eu vi que o protobuff é mais leve. O.
+Luan Moreno Medeiros Maciel | 55:30
+Protobuff é bem mais leve, mdia pra gol. Vamos lá! Quem vai fazer a parte, só pra gente decidir, eu já mando pra vocês. Quem vai fazer a parte do grupo de desenvolver o hotel, o generator do hotel? ... Vinícius.
+Speaker 3 | 55:54
+A gente meio que tinha separado mais ou menos essa parte Eu e o.
+Speaker 4 | 55:58
+Vinicius.
+Luan Moreno Medeiros Maciel | 55:58
+Ótimo Caio Reis Beleza. Aqui na parte do desenvolver o hotel para gol e pai não precisa de três pessoas pra gol para o resto Pode ser, ó. Você quer fazer... Alex Mais quem? Βίκτο Hey, Ways K.
+Speaker 4 | 56:24
+Thank you. 
+Pode colocar eu tambm. Is that it?
+Luan Moreno Medeiros Maciel | 56:34
+No. I love you so.
+Speaker 3 | 56:37
+Acho que o Juan falou primeiro.
+Luan Moreno Medeiros Maciel | 56:40
+Man.
+Lucas Tancredi | 56:42
+C'est pas bon.
+Speaker 3 | 56:46
+Quer dizer, desculpa, Juan, falei em cima de ti, perdão. Eu li a tua mensagem aqui antes do Alisson falar, perdão.
+Luan Moreno Medeiros Maciel | 56:53
+Não tem problema não, relaxa. Não vamos morrer por causa disso não. Está tudo certo. Aqui ficou quem? Quem sobrou? O que estão querendo...
+Speaker 4 | 57:03
+É, pode colocar ela tambm. Vejo alguma coisa aí comigo. Yeah.
+Luan Moreno Medeiros Maciel | 57:12
+Adeus, Silvana. Quem quer escrever em que aqui?
+Speaker 2 | 57:28
+Posso escrever em.
+Luan Moreno Medeiros Maciel | 57:29
+Gol? Boa sorte. Quer escrever em Python ou... O que vocês querem? 
+Sí sí. はは ぁ Agora eu quero ver, Juan, como você vai escrever em Python para ser mais rápido que esses caras. Como? Talvez seja uma forma bem eficiente de fazer isso em Python. Só dizendo. Não sei se vai ser mais rápido, depende como ele vai ser escrito, mas é isso. Beleza. Temos as atividades.
+Lucas Tancredi | 58:15
+Eu não entendi ponto. O Hotel Collector, que você colocou ali embaixo, o Pod 2, é o gerador ou...
+Luan Moreno Medeiros Maciel | 58:22
+Não, o gerador primeiro. Hotel Gen. Esse é o gerador. O Generator.
+Lucas Tancredi | 58:27
+Aí tá o Gol, Rush e Pipe, é isso?
+Luan Moreno Medeiros Maciel | 58:30
+É.
+Speaker 5 | 58:34
+Não seria interessante ter três pessoas na primeira camada para cada gerar de uma nuvem diferente?
+Luan Moreno Medeiros Maciel | 58:44
+Eu acho que a primeira que a gente pensou em fazer é do GCP. Pode focar em fazer primeiro do GCP? Sim. E depois a gente pensa nos outros. Eeyore. Como vocês trabalham de forma eficiente? O quão antes... O Hotel Collector saber o que o time do Pod 3 vai receber, Melhor, porque o pod 3 não consegue trabalhar se ele não souber o que ele vai receber de entrada no contrato, teoricamente isso. 
+Você vai receber o colector dessa forma. Aí o time do collector vai ter que falar, olha, o time do clickstack, vocês vão receber dessa forma. E aí a partir disso vocês vão fazer todo o design de modelo, infraestrutura do clickstack, tabelas, onde vai cair o dado primeiro no RAW, o que vai acontecer. Sem isso vocês não conseguem fazer nada.
+Speaker 2 | 59:59
+Ô Lua, me tira uma dúvida... A parte do Collector em si, para cada serviço ele tem template diferente, que seria no caso que o Rafael falou contrato diferente. A gente vai tratar isso como contratos diferentes para tipos de serviços diferentes ou... Tudo igual num único bolo.
+Luan Moreno Medeiros Maciel | 01:00:19
+Você pode receber pipeline string que vem daquela trolha inteira e daí você decompõe isso interno ou você já recebe esse estruturado. Aí vocês vão decidir o que vocês acham melhor.
+Speaker 2 | 01:00:35
+Mais bem documentado seria seguir nesse mesmo formato que você colocou aí, né? Hotel Gen... Trás traços de CP, trás traços, por exemplo, K8, né?
+Luan Moreno Medeiros Maciel | 01:00:46
+É, pra você ter nível, é, ter nível literalmente que você quiser, né? Dos tipos de geradores. PubSub, Kubernetes e tal. É, isso é uma coisa que vocês vão pensar como vocês querem fazer.
+Speaker 2 | 01:00:58
+¡Bien!.
+Speaker 7 | 01:01:00
+No hotel, a gente já inclui injeção de anomalias?
+Luan Moreno Medeiros Maciel | 01:01:13
+Why not? Não sei como vai ser complexo. E aí, essa gestão de anomalias vai ter que ser uma classe que abstrai GCP, Azure e AWS, por exemplo, se você for pensar.
+Speaker 7 | 01:01:26
+Eu tô pensando aqui em arquivos YAML...
+Luan Moreno Medeiros Maciel | 01:01:29
+Tem de configs que você passa, né? 0.8 de não sei o que e tal. É, quanto... Já que tem times separados trabalhando nisso... The more the merrier. Quanto mais melhor, porque isso vai ajudar muito a gente pensar no QAI. Quanto mais você conseguir trazer... Esses cases melhor.
+Speaker 6 | 01:01:51
+Eventualmente vai precisar disso, né? Porque a gente só vai conseguir achar anomalia no CRIOEI se tiver.
+Luan Moreno Medeiros Maciel | 01:01:56
+Outliers. Se tiver outliers, é.
+Speaker 4 | 01:01:59
+Você vai escrever algumas tarefas e atividades no projeto ou a gente mesmo.
+Luan Moreno Medeiros Maciel | 01:02:05
+Escreve? Não, eu vou escrever para vocês amanhã. Eu botei bocado depois para vocês revisarem, mas eu vou dividir desse jeito aqui. Eu já coloquei lá e quando acabar aqui, amanhã de manhã eu já coloco tambm o transcript E aí a gente já divide e eu já puxo isso lá pro projeto pra vocês começarem a fazer, porque eu tô com muito acesso. Rafa, acho que você chegou antes. Chegou pouquinho depois, deixa eu ver se está no... Vê se vocês já estão, se vocês conseguem ver aqui no Sentinela. Ó, tá aqui. Ver se vocês conseguem vir em projetos e ver o projeto. O sentinela e os cards cadastrados Obrigado.
+Speaker 4 | 01:02:46
+Consegui ver todos os grupos tambm agora.
+Luan Moreno Medeiros Maciel | 01:02:48
+¡Bien! Tudo bem. Ótimo. Eu botei tudo... É tudo aberto. Or człowieki have.
+Speaker 2 | 01:03:12
+Não consigo ver todos os grupos não? É maneiro?
+Luan Moreno Medeiros Maciel | 01:03:16
+Oui. Tá Tá, não, tranquilo, sem problema.
+Speaker 6 | 01:03:19
+Dando pente embaixo, eu vou pegar daqui a pouquinho.
+Luan Moreno Medeiros Maciel | 01:03:23
+Beleza. É isso, pessoal. Fiquem com Deus.
+Speaker 7 | 01:03:28
+Adiós.

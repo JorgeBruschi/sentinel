@@ -19,13 +19,17 @@ Key properties that make it useful beyond a toy script:
 
 ## Features
 
-- Produces OTel-compliant logs, metrics, and traces via two delivery paths: OTLP (default, to a collector) and direct ClickHouse write
+- Produces OTel-compliant logs, metrics, and traces via two delivery paths: **OTLP gRPC on :4317** (default, canonical — to a collector) and a dev-only direct ClickHouse write
+- **Correlated distributed traces**: one trace per pipeline run, root-anchored at source components, child spans following the topology `depends_on` graph
+- **GCP-faithful telemetry**: resource attributes use OTel/GCP resource-detector conventions and emit real Cloud Monitoring metric descriptors (research-grounded; see the provider profile)
 - Two run modes: bounded historical **backfill** (default) and continuous real-time **stream**
-- GCP Cloud Monitoring provider profile emulation (extensible to AWS, Azure, Databricks in future versions)
-- Four anomaly scenarios out of the box: `baseline`, `failure_spike`, `latency_degradation`, `stalled_job`
-- Fully config-driven ClickHouse schema — rename a column in `contract/clickhouse_schema.yaml`, no code change needed
+- Volume is honored: per-tick emission scales with `base_rate × step`, globally capped by `--rate`
+- Five anomaly scenarios out of the box: `baseline`, `failure_spike`, `latency_degradation`, `stalled_job`, `black_friday` (traffic surge + pod autoscale 30→200)
+- **Versioned, machine-readable contracts**: every `contract/` YAML carries a `version`, and the Pod 1→Pod 2 OTLP output shape is published as a JSON Schema at `contract/schema/otlp_output.schema.json`
+- `--dry-run` validates the contract and estimates per-signal counts without exporting
+- Fully config-driven ClickHouse schema (dev-only path) — rename a column in `contract/clickhouse_schema.yaml`, no code change needed
 - `--init-schema` prints ready-to-run `CREATE TABLE` DDL derived from that same config
-- Deterministic reproducibility via `--seed`
+- Deterministic reproducibility via `--seed` (validated by a golden snapshot fixture)
 - Structured JSON logging to stdout, run summary with per-signal counts, non-zero exit on failure
 - Runs as a non-root user in a slim Python 3.12 Docker image; default `contract/` baked in, overridable by volume mount
 
@@ -97,16 +101,34 @@ PYTHONPATH=src python3 -m otelgen.cli --help
 
 ## Quick Start
 
-### Default backfill via OTLP (24-hour historical window, GCP profile, baseline scenario)
+### Default backfill via OTLP gRPC (24-hour historical window, GCP profile, baseline scenario)
 
 ```bash
 otelgen \
   --mode backfill \
   --delivery otlp \
-  --otlp-endpoint http://localhost:4318 \
+  --otlp-endpoint http://localhost:4317 \
+  --otlp-protocol grpc \
   --scenario baseline \
   --window 24h \
   --seed 42
+```
+
+> gRPC on `:4317` is the canonical transport (meeting D4) and the default — the flags
+> above are shown for clarity. Plaintext (`insecure`) is auto-selected for `http://`
+> endpoints; use `--otlp-secure` or an `https://` endpoint for TLS. HTTP/protobuf is
+> still available via `--otlp-protocol http/protobuf --otlp-endpoint http://localhost:4318`.
+
+### Estimate volume without exporting (dry run)
+
+```bash
+otelgen --dry-run --scenario black_friday --window 24h --step 1m --seed 42
+```
+
+### Black Friday surge scenario (traffic spike + pod autoscale 30→200)
+
+```bash
+otelgen --scenario black_friday --window 24h --step 1m --seed 42
 ```
 
 ### Inject a failure spike (60% error ratio on `orchestration.daily_etl` for 30 minutes)
@@ -118,7 +140,11 @@ otelgen \
   --seed 42
 ```
 
-### Direct write to ClickHouse (no collector required)
+### Direct write to ClickHouse (dev-only — non-canonical)
+
+> The `direct` path is for local development/testing only. The canonical pipeline is
+> OTLP → OTel Collector → ClickStack (meeting D6); the real ClickHouse table schema is
+> owned by Pod 3. The generator logs a warning when this path is used.
 
 ```bash
 export CH_HOST=localhost
@@ -189,8 +215,9 @@ All options are available as CLI flags. Options marked in the env var column als
 | `--duration` | — | `5m` | Stream mode run cap. Has no effect in `backfill` mode. |
 | `--seed` | — | `0` | Integer RNG seed. Same seed + config = identical output. |
 | `--contract-dir` | — | `/app/contract` | Root path of the YAML contract directory. |
-| `--otlp-endpoint` | `OTELGEN_OTLP_ENDPOINT` | `http://localhost:4318` | OTLP collector HTTP/gRPC endpoint. |
-| `--otlp-protocol` | — | `http/protobuf` | OTLP transport: `http/protobuf` or `grpc`. |
+| `--otlp-endpoint` | `OTELGEN_OTLP_ENDPOINT` | `http://localhost:4317` | OTLP collector endpoint (canonical: gRPC on :4317). |
+| `--otlp-protocol` | — | `grpc` | OTLP transport: `grpc` (default) or `http/protobuf`. |
+| `--otlp-insecure / --otlp-secure` | — | _(auto)_ | Plaintext gRPC. Auto: insecure for `http://` endpoints, TLS for `https://`. |
 | `--otlp-api-key` | `OTELGEN_OTLP_API_KEY` | _(empty)_ | Ingestion API key sent as the `authorization` header (e.g. HyperDX/ClickStack). |
 | `--otlp-header` | — | _(none)_ | Extra OTLP header as `key=value`. Repeatable. |
 | `--ch-host` | `CH_HOST` | `localhost` | ClickHouse hostname (direct delivery only). |
@@ -199,6 +226,7 @@ All options are available as CLI flags. Options marked in the env var column als
 | `--ch-password` | `CH_PASSWORD` | _(empty)_ | ClickHouse password. Pass via env var, not the flag, to avoid shell history. |
 | `--ch-database` | `CH_DATABASE` | `default` | ClickHouse database name. |
 | `--init-schema` | — | `false` | Print `CREATE TABLE` DDL from `clickhouse_schema.yaml` and exit. |
+| `--dry-run` | — | `false` | Validate the contract and print estimated per-signal counts without exporting; exit 0. |
 | `--log-level` | — | `INFO` | Logging verbosity: `DEBUG`, `INFO`, `WARNING`, `ERROR`. |
 
 ---
@@ -215,11 +243,21 @@ contract/
 │   ├── baseline.yaml             # Healthy baseline (no anomaly phases)
 │   ├── failure_spike.yaml        # 60% error ratio on orchestration.daily_etl for 30 min
 │   ├── latency_degradation.yaml  # 4x latency on compute.spark_batch for 1 hour
-│   └── stalled_job.yaml          # Silent stall on orchestration.daily_etl for 45 min
+│   ├── stalled_job.yaml          # Silent stall on orchestration.daily_etl for 45 min
+│   └── black_friday.yaml         # Traffic surge + pod autoscale (30→200) + latency
 ├── provider_profiles/
-│   └── gcp.yaml                  # GCP resource attribute conventions
-└── clickhouse_schema.yaml        # Invented ClickHouse schema; table + column name mappings
+│   └── gcp.yaml                  # GCP resource-detector attributes + Cloud Monitoring metric catalog
+├── schema/
+│   └── otlp_output.schema.json   # Published Pod 1→Pod 2 OTLP output contract (JSON Schema)
+├── golden/
+│   └── baseline_seed42.jsonl     # Deterministic snapshot fixture (reproducibility guard)
+└── clickhouse_schema.yaml        # DEV-ONLY ClickHouse schema (direct path); Pod 3 owns the real schema
 ```
+
+Every top-level file above carries a `version:` (semver). Loading a file without one
+is a validation error. The OTLP output shape — what Pod 2's collector receives — is
+published as a JSON Schema at `contract/schema/otlp_output.schema.json` and validated in
+the test suite, so the producer→consumer contract is machine-checkable.
 
 ### `topology/default.yaml`
 
@@ -257,10 +295,33 @@ phases:
 | `failure_spike` | Raises the error ratio on the target component | Fraction of requests that error (0.0–1.0) |
 | `latency_degradation` | Multiplies base latency on the target component | Latency multiplier (e.g. `4.0` = 4x slower) |
 | `stalled_job` | Silences emission from the target component entirely | Set to `1.0` (no tuning needed) |
+| `traffic_surge` | Multiplies emission volume on the target component | Volume multiplier (e.g. `5.0` = 5x events) |
+| `pod_autoscale` | Emits a ramping replica-count gauge (`k8s.deployment.available_replicas`) | Set to `1.0`; reads `params.baseline_replicas` / `params.peak_replicas` |
+
+`pod_autoscale` uses the phase `params` block for its replica bounds, e.g.:
+
+```yaml
+  - type: pod_autoscale
+    target: kubernetes.api_gateway
+    start_offset: "6h"
+    duration: "1h"
+    magnitude: 1.0
+    params:
+      baseline_replicas: 30
+      peak_replicas: 200
+```
 
 ### `provider_profiles/gcp.yaml`
 
-Maps each component type to GCP-specific resource attributes (`cloud.provider`, `gcp.project_id`, `gcp.resource.type`, etc.). These attributes are stamped onto every signal's resource attribute set alongside the `sentinel.*` synthetic markers.
+Defines GCP-faithful resource attributes following the OpenTelemetry GCP resource-detector
+conventions (`cloud.provider`, `cloud.account.id`, `cloud.region`, `cloud.platform`, plus
+`k8s.*`/`gcp.*` per platform) — global `resource_attrs` applied to every signal, plus
+per-`component_types` overrides. Each component type also lists a `metrics` catalog of real
+Cloud Monitoring metric descriptors (name, instrument, unit) that the generator emits. These
+attributes are stamped onto every signal alongside the `sentinel.*` synthetic markers.
+
+> The profile is **research-grounded** against published OTel/GCP conventions and flagged
+> *unverified* until reconciled against a real GCP OTLP capture (trust-but-verify).
 
 ### `clickhouse_schema.yaml`
 

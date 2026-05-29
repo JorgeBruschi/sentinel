@@ -21,6 +21,8 @@ class EmissionState:
     error_ratio: float  # current error rate [0.0, 1.0]
     latency_mult: float  # multiplier applied to base_latency_ms (1.0 = no change)
     silenced: bool  # when True the component emits no signals this tick
+    volume_mult: float = 1.0  # multiplier on emission volume (traffic_surge)
+    autoscale_replicas: float | None = None  # current replica count when pod_autoscale active
 
 
 # ---------------------------------------------------------------------------

@@ -118,6 +118,61 @@ class TestOTLPExporterConstruction:
             assert span_cls.call_args.kwargs["headers"] is None
 
 
+class TestGrpcDefaultAndInsecure:
+    """AT-001/AT-002: gRPC :4317 is the default transport; insecure auto-resolves."""
+
+    def test_config_defaults_to_grpc_4317(self):
+        from otelgen.config import RunConfig
+
+        cfg = RunConfig.build(delivery="otlp")
+        assert cfg.otlp_protocol == "grpc"
+        assert cfg.otlp_endpoint == "http://localhost:4317"
+
+    def test_grpc_exporters_built_with_insecure_true_for_http(self):
+        with (
+            patch(
+                "opentelemetry.exporter.otlp.proto.grpc.trace_exporter.OTLPSpanExporter"
+            ) as span_cls,
+            patch(
+                "opentelemetry.exporter.otlp.proto.grpc._log_exporter.OTLPLogExporter"
+            ) as log_cls,
+            patch(
+                "opentelemetry.exporter.otlp.proto.grpc.metric_exporter.OTLPMetricExporter"
+            ) as metric_cls,
+        ):
+            from otelgen.exporters.otlp import OTLPExporter
+
+            OTLPExporter(endpoint="http://localhost:4317", protocol="grpc")
+            for cls in (span_cls, log_cls, metric_cls):
+                assert cls.call_args.kwargs["insecure"] is True
+
+    def test_grpc_insecure_false_for_https(self):
+        with (
+            patch(
+                "opentelemetry.exporter.otlp.proto.grpc.trace_exporter.OTLPSpanExporter"
+            ) as span_cls,
+            patch("opentelemetry.exporter.otlp.proto.grpc._log_exporter.OTLPLogExporter"),
+            patch("opentelemetry.exporter.otlp.proto.grpc.metric_exporter.OTLPMetricExporter"),
+        ):
+            from otelgen.exporters.otlp import OTLPExporter
+
+            OTLPExporter(endpoint="https://collector.example:4317", protocol="grpc")
+            assert span_cls.call_args.kwargs["insecure"] is False
+
+    def test_explicit_insecure_overrides_scheme(self):
+        with (
+            patch(
+                "opentelemetry.exporter.otlp.proto.grpc.trace_exporter.OTLPSpanExporter"
+            ) as span_cls,
+            patch("opentelemetry.exporter.otlp.proto.grpc._log_exporter.OTLPLogExporter"),
+            patch("opentelemetry.exporter.otlp.proto.grpc.metric_exporter.OTLPMetricExporter"),
+        ):
+            from otelgen.exporters.otlp import OTLPExporter
+
+            OTLPExporter(endpoint="https://collector.example:4317", protocol="grpc", insecure=True)
+            assert span_cls.call_args.kwargs["insecure"] is True
+
+
 class TestBuildExporterHeaders:
     def test_build_exporter_forwards_otlp_headers(self):
         from otelgen.config import RunConfig
