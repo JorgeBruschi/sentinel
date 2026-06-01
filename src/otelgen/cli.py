@@ -221,14 +221,38 @@ def run(
 
     # Dry run: validate + estimate signal counts without building an exporter or exporting.
     if cfg.dry_run:
+        import json
+
         counts = {"logs": 0, "traces": 0, "metrics": 0}
+        stream_output = cfg.mode == "stream"
+
         for signal in engine.run(ticks, window_start_unix_nano):
             if isinstance(signal, SpanSignal):
                 counts["traces"] += 1
+                if stream_output:
+                    ts = datetime.fromtimestamp(signal.start_unix_nano / 1e9, tz=timezone.utc).isoformat()
+                    typer.echo(json.dumps({
+                        "type": "span", "ts": ts, "service": signal.service_name,
+                        "name": signal.name, "status": signal.status_code,
+                        "trace_id": signal.trace_id, "span_id": signal.span_id,
+                    }))
             elif isinstance(signal, LogSignal):
                 counts["logs"] += 1
+                if stream_output:
+                    ts = datetime.fromtimestamp(signal.time_unix_nano / 1e9, tz=timezone.utc).isoformat()
+                    typer.echo(json.dumps({
+                        "type": "log", "ts": ts, "service": signal.service_name,
+                        "severity": signal.severity_text, "body": signal.body,
+                    }))
             elif isinstance(signal, MetricSignal):
                 counts["metrics"] += 1
+                if stream_output:
+                    ts = datetime.fromtimestamp(signal.time_unix_nano / 1e9, tz=timezone.utc).isoformat()
+                    typer.echo(json.dumps({
+                        "type": "metric", "ts": ts, "service": signal.service_name,
+                        "name": signal.name, "metric_type": signal.type, "value": signal.value,
+                    }))
+
         total = sum(counts.values())
         typer.echo(
             "DRY RUN — no data exported.\n"
